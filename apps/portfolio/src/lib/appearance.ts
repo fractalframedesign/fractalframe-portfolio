@@ -1,7 +1,7 @@
 /**
  * Site-wide Appearance settings (the panel on the right edge).
  * Each choice is saved in the visitor's browser and written to <html> as a
- * data attribute (data-look, data-font, data-contrast, data-bg, data-accent).
+ * data attribute (data-look, data-font, data-contrast, data-bg).
  * The styles for every value live in `(site)/appearance.css`.
  * Light and Dark stay with next-themes, so drawing mode keeps working.
  */
@@ -39,23 +39,11 @@ export const BACKGROUNDS = [
   { value: 'ember', label: 'Ember', tone: 'dark', swatch: 'bg-(image:--appearance-ember)' },
 ] as const;
 
-/** Blue is the site's own accent (UI Stacks blue) and the default */
-export const ACCENTS = [
-  { value: 'blue', label: 'Blue', swatch: 'bg-(--appearance-blue)' },
-  { value: 'sky', label: 'Sky', swatch: 'bg-(--appearance-sky)' },
-  { value: 'violet', label: 'Violet', swatch: 'bg-(--appearance-violet)' },
-  { value: 'teal', label: 'Teal', swatch: 'bg-(--appearance-teal)' },
-  { value: 'orange', label: 'Orange', swatch: 'bg-(--appearance-orange)' },
-  { value: 'rose', label: 'Rose', swatch: 'bg-(--appearance-rose)' },
-  { value: 'graphite', label: 'Graphite', swatch: 'bg-(--appearance-graphite)' },
-] as const;
-
 export type Appearance = {
   look: (typeof LOOKS)[number]['value'];
   font: (typeof FONTS)[number]['value'];
   contrast: (typeof CONTRASTS)[number]['value'];
   bg: (typeof BACKGROUNDS)[number]['value'];
-  accent: (typeof ACCENTS)[number]['value'];
 };
 
 export const DEFAULT_APPEARANCE: Appearance = {
@@ -63,20 +51,14 @@ export const DEFAULT_APPEARANCE: Appearance = {
   font: 'sans',
   contrast: 'default',
   bg: 'plain',
-  accent: 'blue',
 };
 
 const KEYS = Object.keys(DEFAULT_APPEARANCE) as (keyof Appearance)[];
 
-/** The mode a background is drawn for: true for dark, false for light, null for either */
-export function darkModeFor(bg: Appearance['bg']): boolean | null {
-  const tone = BACKGROUNDS.find((option) => option.value === bg)?.tone;
-  return tone === 'dark' ? true : tone === 'light' ? false : null;
-}
-
 /** Writes the choices onto <html>. Defaults are removed so the page stays as built. */
 export function applyAppearance(appearance: Appearance) {
   const root = document.documentElement;
+  delete root.dataset.accent;
   for (const key of KEYS) {
     if (appearance[key] === DEFAULT_APPEARANCE[key]) delete root.dataset[key];
     else root.dataset[key] = appearance[key];
@@ -86,6 +68,7 @@ export function applyAppearance(appearance: Appearance) {
 export function readAppearance(): Appearance {
   try {
     const saved = JSON.parse(localStorage.getItem(APPEARANCE_STORAGE_KEY) ?? '{}');
+    delete saved.accent;
     return { ...DEFAULT_APPEARANCE, ...saved };
   } catch {
     return DEFAULT_APPEARANCE;
@@ -101,4 +84,4 @@ export function saveAppearance(appearance: Appearance) {
 }
 
 /** Runs in <head> before the page paints, so a saved look never flashes in late */
-export const APPEARANCE_SCRIPT = `try{var a=JSON.parse(localStorage.getItem('${APPEARANCE_STORAGE_KEY}')||'{}'),d=${JSON.stringify(DEFAULT_APPEARANCE)},r=document.documentElement;for(var k in d){if(a[k]&&a[k]!==d[k])r.dataset[k]=a[k]}}catch(e){}`;
+export const APPEARANCE_SCRIPT = `try{var a=JSON.parse(localStorage.getItem('${APPEARANCE_STORAGE_KEY}')||'{}'),d=${JSON.stringify(DEFAULT_APPEARANCE)},r=document.documentElement;delete r.dataset.accent;delete a.accent;for(var k in d){if(a[k]&&a[k]!==d[k])r.dataset[k]=a[k]}}catch(e){}`;

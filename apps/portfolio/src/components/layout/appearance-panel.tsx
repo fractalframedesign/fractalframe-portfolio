@@ -3,17 +3,15 @@
 import { Check, Palette, RotateCcw } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useTheme } from 'next-themes';
-import { type ReactNode,useId, useState } from 'react';
+import { type ReactNode, useId, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
-  ACCENTS,
   type Appearance,
   applyAppearance,
   BACKGROUNDS,
   CONTRASTS,
-  darkModeFor,
   DEFAULT_APPEARANCE,
   FONTS,
   LOOKS,
@@ -126,9 +124,9 @@ function SwatchPicker<T extends string>({
   );
 }
 
-/** Saved choices. Light/Dark is the nav bar's sun/moon toggle; picking a background only follows it */
+/** Saved appearance choices. Light/Dark follows the browser unless changed with the nav toggle. */
 function useAppearance() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { setTheme } = useTheme();
   // The <head> script already applied the saved choices; this reads them for the panel.
   // Nothing on the server shows them (the panel only renders when opened), so no mismatch.
   const [appearance, setAppearance] = useState<Appearance>(() =>
@@ -141,28 +139,19 @@ function useAppearance() {
     saveAppearance(next);
   };
 
-  // Always a plain theme: the drawing look has no switch on the site any more,
-  // so picking a mode is also the way out of it for anyone who had it saved
-  const switchTheme = (dark: boolean) => {
-    const next = dark ? 'dark' : 'light';
-    if (resolvedTheme !== next) setTheme(next);
-  };
-
   return {
     appearance,
     update: (patch: Partial<Appearance>) => commit({ ...appearance, ...patch }),
-    // A background painted for one mode switches the page to that mode
-    setBackground: (bg: Appearance['bg']) => {
-      commit({ ...appearance, bg });
-      const dark = darkModeFor(bg);
-      if (dark !== null) switchTheme(dark);
+    updateBackground: (bg: Appearance['bg']) => commit({ ...appearance, bg }),
+    reset: () => {
+      commit(DEFAULT_APPEARANCE);
+      setTheme('system');
     },
-    reset: () => commit(DEFAULT_APPEARANCE),
   };
 }
 
 const AppearancePanel = () => {
-  const { appearance, update, setBackground, reset } = useAppearance();
+  const { appearance, update, updateBackground, reset } = useAppearance();
 
   return (
     <Popover>
@@ -202,14 +191,7 @@ const AppearancePanel = () => {
           options={CONTRASTS}
           onChange={(contrast) => update({ contrast })}
         />
-        <SwatchPicker label="Background" value={appearance.bg} options={BACKGROUNDS} onChange={setBackground} />
-        <SwatchPicker
-          label="Accent"
-          value={appearance.accent}
-          options={ACCENTS}
-          onChange={(accent) => update({ accent })}
-          round
-        />
+        <SwatchPicker label="Background" value={appearance.bg} options={BACKGROUNDS} onChange={updateBackground} />
       </PopoverContent>
     </Popover>
   );

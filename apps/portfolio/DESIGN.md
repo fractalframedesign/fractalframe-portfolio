@@ -61,7 +61,7 @@ Cards 24px, large panels 20px, controls are pills. Nested surfaces step their ra
 ## Appearance panel
 Visitors can change the look from the palette icon in the nav (the sun/moon beside it switches light and dark):
 - **Look:** Standard (default), Glass (frosted cards over a soft backdrop), Studio (flat, fills instead of lines).
-- **Font, Contrast, Background, Accent.** Choices are saved per visitor and applied before the page paints.
+- **Font, Contrast, Background.** Choices are saved per visitor and applied before the page paints. Light or dark follows the browser setting by default.
 - Options live in `src/lib/appearance.ts`; their styles in `src/app/(site)/appearance.css`.
 
 ## Project demos

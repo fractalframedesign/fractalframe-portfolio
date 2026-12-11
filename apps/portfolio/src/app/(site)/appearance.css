@@ -1,6 +1,6 @@
 /* Site-wide Appearance: the styles behind each choice in the Appearance panel.
    Options are listed in src/lib/appearance.ts and written to <html> as
-   data-look, data-font, data-contrast, data-bg and data-accent.
+   data-look, data-font, data-contrast and data-bg.
    Drawing mode has its own paper look, so looks and backgrounds step aside there.
    Project demos ([data-preview]) define their own tokens and stay as designed. */
 
@@ -39,15 +39,6 @@
     radial-gradient(55% 45% at 12% 6%, rgb(223 229 241), transparent),
     radial-gradient(50% 45% at 94% 96%, rgb(235 227 236), transparent),
     linear-gradient(rgb(238 240 243), rgb(228 230 235));
-
-  /* Accent presets */
-  --appearance-sky: oklch(0.664 0.172 222);
-  --appearance-blue: oklch(0.562 0.214 262);
-  --appearance-violet: oklch(0.528 0.19 285);
-  --appearance-teal: oklch(0.6 0.11 184);
-  --appearance-orange: oklch(0.64 0.19 45);
-  --appearance-rose: oklch(0.6 0.2 5);
-  --appearance-graphite: oklch(0.37 0.012 286);
 
   /* Card elevation for the Glass look */
   --shadow-glass:
@@ -141,37 +132,6 @@
 /* A picture behind the page replaces the dot grid */
 :root:is([data-bg], [data-look='glass']):not(.drawing, .drawing-dark) .bg-dot-grid {
   display: none;
-}
-
-/* ---------- Accent ---------- */
-
-:root[data-accent='sky'] { --accent-pick: var(--appearance-sky); }
-:root[data-accent='blue'] { --accent-pick: var(--appearance-blue); }
-:root[data-accent='violet'] { --accent-pick: var(--appearance-violet); }
-:root[data-accent='teal'] { --accent-pick: var(--appearance-teal); }
-:root[data-accent='orange'] { --accent-pick: var(--appearance-orange); }
-:root[data-accent='rose'] { --accent-pick: var(--appearance-rose); }
-:root[data-accent='graphite'] { --accent-pick: var(--appearance-graphite); }
-
-/* The site's blue scale, rebuilt from the picked accent */
-:root[data-accent] {
-  --primary-base: var(--accent-pick);
-  --primary-inactive: oklch(from var(--accent-pick) 0.977 calc(c * 0.08) h);
-  --primary-subtle: oklch(from var(--accent-pick) 0.955 calc(c * 0.18) h);
-  --primary-darker: oklch(from var(--accent-pick) 0.354 calc(c * 0.63) h);
-  --primary-dark: oklch(from var(--accent-pick) 0.212 calc(c * 0.4) h);
-  --info-base: var(--accent-pick);
-  --chart-1: var(--accent-pick);
-  --sidebar-primary: var(--accent-pick);
-  --ring: var(--accent-pick);
-}
-:root.dark[data-accent] {
-  /* On dark, a deep accent (Graphite, Violet) is lifted so icons and links stay readable */
-  --primary-base: oklch(from var(--accent-pick) max(l, 0.7) c h);
-  --primary-inactive: oklch(from var(--accent-pick) 0.192 calc(c * 0.23) h);
-  --primary-subtle: oklch(from var(--accent-pick) 0.228 calc(c * 0.3) h);
-  --primary-darker: oklch(from var(--accent-pick) 0.775 calc(c * 0.75) h);
-  --primary-dark: oklch(from var(--accent-pick) 0.875 calc(c * 0.5) h);
 }
 
 /* ---------- Font ---------- */
