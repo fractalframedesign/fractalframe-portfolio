@@ -66,6 +66,8 @@ export const metadata: Metadata = {
   creator: 'Kiran Pingle',
   publisher: 'Kiran Pingle',
   manifest: '/favicon/site.webmanifest',
+  // Added to an iPhone Home Screen, the site opens full screen with no browser bars
+  appleWebApp: { capable: true, title: 'Kiran Pingle', statusBarStyle: 'default' },
   robots: {
     index: true,
     follow: true,

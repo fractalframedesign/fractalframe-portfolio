@@ -27,7 +27,11 @@ type NavLinkProps = {
   isActive: boolean;
 };
 
-/** Link with an icon that fills in on hover or keyboard focus. Labels hide on phones. */
+/**
+ * Link with an icon that fills in on hover or keyboard focus. On phones the
+ * links sit in the floating dock and only the current page shows its name,
+ * which slides open as the page changes.
+ */
 function NavLink({ link, isActive }: NavLinkProps) {
   const Icon = link.icon;
 
@@ -39,7 +43,7 @@ function NavLink({ link, isActive }: NavLinkProps) {
       // 40px tall and pill-shaped, matching the buttons on the right of the bar.
       // The current page wears the accent's selection colours.
       className={cn(
-        'group h-10 rounded-full px-3 sm:px-4',
+        'group h-10 rounded-full px-3 max-sm:gap-0 sm:px-4',
         isActive &&
           'bg-select-soft text-select-text hover:bg-select-soft hover:text-select-text dark:ring-1 dark:ring-foreground/15',
       )}
@@ -53,7 +57,19 @@ function NavLink({ link, isActive }: NavLinkProps) {
           aria-hidden="true"
           className="transition-[fill] duration-200 group-hover:fill-current group-focus-visible:fill-current"
         />
-        <span className="max-sm:sr-only">{link.label}</span>
+        {/* Animating the column from 0fr to 1fr opens the name smoothly */}
+        <span
+          className={cn(
+            'grid grid-cols-[1fr] transition-[grid-template-columns] duration-300 ease-out motion-reduce:transition-none',
+            !isActive && 'max-sm:grid-cols-[0fr]',
+          )}
+        >
+          <span className="min-w-0 overflow-hidden">
+            <span className="block whitespace-nowrap max-sm:ps-1.5">
+              {link.label}
+            </span>
+          </span>
+        </span>
       </Link>
     </Button>
   );
@@ -71,6 +87,7 @@ type SiteHeaderProps = {
 /**
  * The header bar shared by the portfolio (desktop) and the showcase, so both
  * always look the same: name and links on the left, theme toggle on the right.
+ * On phones the links move into a dock floating above the bottom of the screen.
  */
 export function SiteHeader({
   activePath,
@@ -81,21 +98,28 @@ export function SiteHeader({
   return (
     <header
       className={cn(
-        'bg-background/50 border-border/50 z-50 border-b backdrop-blur-md',
+        'border-border/50 z-50 border-b',
         className,
       )}
     >
+      {/* The frosted bar sits on its own layer: blur on the header itself would
+          pin the phone dock to the header instead of the screen */}
+      <div
+        aria-hidden="true"
+        className="bg-background/50 absolute inset-0 -z-10 backdrop-blur-md"
+      />
       <nav
         aria-label="Main"
         className={cn(
           // Three columns so the links sit in the true centre
-          'mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-2 py-3 md:gap-4',
+          // Three columns so the links sit in the true centre; on phones only
+          // the name and toggles stay in the bar
+          'mx-auto flex items-center justify-between gap-2 py-3 sm:grid sm:grid-cols-[1fr_auto_1fr] md:gap-4',
           widthClassName,
         )}
       >
         <Link
           href="/"
-          // The name is hidden on phones, so the link needs its own label
           aria-label="Kiran Pingle, home"
           className="focus-visible:ring-ring/50 flex shrink-0 items-center gap-3 justify-self-start rounded-lg font-medium outline-none focus-visible:ring-[3px]"
         >
@@ -103,7 +127,7 @@ export function SiteHeader({
             aria-hidden="true"
             className="text-logo size-8 shrink-0"
           />
-          <span className="hidden flex-col whitespace-nowrap sm:flex">
+          <span className="flex flex-col whitespace-nowrap">
             <span className="text-base leading-tight font-bold">
               Kiran Pingle
             </span>
@@ -113,7 +137,13 @@ export function SiteHeader({
           </span>
         </Link>
 
-        <ul className="flex items-center gap-2 sm:gap-1">
+        <ul
+          className={cn(
+            'flex items-center gap-1',
+            // Phones: a frosted pill floating above the bottom edge
+            'max-sm:bg-popover/80 max-sm:ring-foreground/10 max-sm:fixed max-sm:bottom-[calc(1rem+env(safe-area-inset-bottom))] max-sm:left-1/2 max-sm:w-max max-sm:-translate-x-1/2 max-sm:rounded-full max-sm:p-1.5 max-sm:shadow-lg max-sm:ring-1 max-sm:backdrop-blur-xl',
+          )}
+        >
           {siteLinks.map((link) => {
             const isActive =
               activePath === link.href ||

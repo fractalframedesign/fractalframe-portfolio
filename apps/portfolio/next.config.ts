@@ -20,6 +20,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: repoRoot,
+  // Lets a phone on the home Wi-Fi load the dev server; without this the page
+  // arrives but never runs. Development only, no effect on the live site.
+  allowedDevOrigins: ['192.168.*.*'],
   // The playground experiments ship as source, so Next compiles them
   transpilePackages: ['@kiran/playground'],
   turbopack: {

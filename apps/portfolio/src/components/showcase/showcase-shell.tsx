@@ -56,7 +56,7 @@ export function ShowcaseShell({ project, children }: ShowcaseShellProps) {
         className="sticky top-0"
       />
 
-      <main data-project={project.scope}>
+      <main data-project={project.scope} className="max-sm:pb-24">
         <div
           className={cn(
             'mx-auto max-w-7xl space-y-10 px-4 pt-6 md:px-8 md:pt-8',

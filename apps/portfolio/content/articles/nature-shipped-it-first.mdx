@@ -1,7 +1,7 @@
 ---
-title: Interfaces that grow by rules
+title: "Interfaces That Grow by Rules: A Fractal Lens for Design Systems"
 slug: nature-shipped-it-first
-description: What recursive patterns in nature can teach us about design systems—and where the fractal analogy stops being useful.
+description: What recursive patterns in nature can teach us about design systems, and where the fractal analogy stops being useful.
 date: 2026-12-11
 image: /images/articles/nature-shipped-it-first/fern.jpg
 ---
@@ -10,82 +10,66 @@ image: /images/articles/nature-shipped-it-first/fern.jpg
 
 <FractalInlineTree />
 
-Ferns offer a useful design lesson: a complex form can emerge from a small set of repeated rules. Look at a branch, then at the smaller leaflets along it. Their shapes echo the larger structure.
+Look at a fern branch, then at the smaller leaflets growing from it. Their shapes echo the larger branch. That repeating resemblance is called **self-similarity**.
 
-That resemblance is called **self-similarity**. In mathematics, fractals are structures whose detail repeats across scales. Natural forms such as ferns and coastlines often resemble fractals over a limited range. They are not infinite patterns, and a plant is not literally executing a tidy design-system spec.
+Fractals are mathematical structures with detail that repeats across scales. Some natural forms, including ferns and coastlines, look fractal over a limited range. They are not infinite, perfect copies. A plant is also far more complex than a single rule.
 
-The distinction matters. Nature is an analogy here, not proof that every consistent interface is fractal.
+Still, the pattern gives us a useful question for interface design: **what if a small set of rules could shape many parts of a product?**
 
-## What “fractal” means for a product
+## Start with one rule
 
-In an interface, I’ll use *fractal* in a practical, narrower sense: **a compositional rule repeats at multiple levels, while each level can still fit its context.**
-
-A spacing scale can shape the padding inside a control, the gaps between components, and the rhythm between sections. A card can contain smaller groups that use the same spacing relationships at a tighter scale. The rule recurs; the exact measurements and content can change.
-
-That is different from simply reusing a color or making every screen look alike. A shared token creates consistency. A recursive composition carries a relationship through nested levels.
-
-## One rule, many branches
-
-The tree below is an intentionally simple mathematical model. Each branch creates two smaller branches using the same angle and length rules. Change those parameters and the whole drawing changes. This is literal recursion in the demo; it is not a complete model of how a real tree grows.
+The tree below is a simple mathematical model. Each branch creates two smaller branches using the same angle and length rules. Change those rules and the whole drawing changes. That is recursion. The demo makes the idea visible, but it is not a full model of how a real tree grows.
 
 <FractalTreeDemo />
 
-In product design, the useful parallel is not “nature has no design debt.” It is that **shared rules make change propagate predictably**. If a spacing token changes, the components that depend on it can move together. If nested components use unrelated values, the system needs more manual correction.
+Now translate that idea to an interface. A spacing rule might set the padding inside a button, the gap between buttons, and the rhythm between page sections. Each use fits its context, but the relationship comes from the same system.
 
-Here is a small token example. Adjust hue, radius, and spacing and watch those values flow through one mock interface, including the nested card.
+That is the part worth borrowing from fractals: a rule can recur at different levels. It is more than reusing a color or making every screen look alike.
+
+## See the rule travel
+
+In a design system, shared tokens can make some rules easy to change. Adjust the hue, radius, or spacing in this example and the values flow through the mock interface, including its nested card.
 
 <UiTokenLabDemo />
 
-This demonstrates token reuse and derived values. It does not prove that a whole product is fractal: the mock is one interface, and the relationships are explicitly set in its code. A real system has to earn the claim across components, screens, and responsive layouts.
+This shows token reuse in one small example. It does not prove that a whole product is fractal. For that, the relationships would need to recur across real components and screens, while still making sense in each context.
 
-## Consistency helps people transfer what they learn
+When those relationships are clear, teams can make changes with less guesswork. A shared spacing token can update several components together. Consistent button behavior can also help people carry what they learned from one screen to another. Reuse helps both the people building the product and the people using it.
 
-People do learn interfaces. Consistent patterns make that learning easier to carry from one place to another.
+## Keep the system flexible
 
-If a button behaves the same way across a product, users can reuse what they learned. If a detail view keeps the same navigation landmarks as its parent view, people can move deeper without losing their bearings. But visual resemblance alone is not enough: two controls that look alike should not behave differently without a clear reason.
+Repeated rules should make the common cases easier, not force every case into the same shape. A mobile layout and a desktop layout can share hierarchy and spacing relationships while arranging their content differently.
 
-The goal is not to make every screen a smaller copy of every other screen. It is to make the relationships predictable while letting each component serve its job.
+![The same layout principles can adapt to a phone and a wide dashboard without forcing both screens to be identical.](/images/articles/nature-shipped-it-first/responsive-principles.svg)
 
-## A system can scale without pretending every problem is the same
+That is continuity across contexts. It may not be fractal self-similarity, and that is fine. Use the word *fractal* only when it helps describe a real rule repeating across levels.
 
-Shared rules help a team work across more screens, platforms, and contributors. They reduce the number of one-off decisions and make it easier to spot when something has drifted.
-
-They do not prevent all design debt. Ownership, accessibility, product changes, rushed work, and platform constraints still matter. A token cannot resolve a disagreement about what a component should do. A grid cannot make a dense data table usable by itself.
-
-Think of the system as a set of constraints and relationships, not a machine that guarantees coherence. Good constraints make the common case easier; good judgment handles the cases that do not fit.
-
-![The same layout principles can adapt to a phone and a wide dashboard without forcing both screens to be identical.](/images/articles/nature-shipped-it-first/responsive.jpg)
-
-Responsive design is a good example. A mobile layout and a desktop layout may share hierarchy, spacing relationships, and interaction patterns while changing their arrangement. That is continuity across contexts, not necessarily fractal self-similarity. If calling it “fractal” does not help the team make a clearer decision, use the more precise term.
-
-## Atomic does not automatically mean fractal
-
-Atomic Design gives teams a useful vocabulary for composing interfaces from smaller pieces. But a hierarchy of atoms, molecules, and organisms is not automatically a fractal. The important question is whether meaningful rules recur across those levels, not whether the components have been placed in a hierarchy.
+The same care applies to component hierarchies. Atomic Design gives teams a way to talk about composing interfaces from smaller pieces, but a hierarchy alone is not a fractal. The meaningful question is whether useful relationships recur from one level to the next.
 
 ![Atomic Design provides a hierarchy for composing UI. Repeated rules across that hierarchy are what make the fractal analogy relevant.](/images/articles/nature-shipped-it-first/atomic.jpg)
 
-Use the analogy when it reveals a real relationship. Drop it when it hides the actual architecture.
+Rules also have limits. Shared tokens cannot settle what a component should do. A grid cannot make a dense table easy to use by itself. Ownership, accessibility, and product changes still need attention. A design system supports judgment; it does not replace it.
 
-## A practical audit
+## Find the rules in your product
 
-Try these questions on one part of your product:
+Pick one part of your product and trace how it is built. Ask:
 
-- Which rules recur from a control to a component to a page?
-- Which values come from shared tokens, and which are local exceptions?
-- Does the same interaction pattern behave consistently at each level?
+- Which rules show up in the controls, components, and page layouts?
+- Which values come from shared tokens, and which are deliberate exceptions?
+- Do repeated interaction patterns behave consistently?
 - Where do responsive layouts preserve relationships, and where do they need a different structure?
-- Can a teammate change one shared rule and predict which parts of the interface will move?
+- If a shared rule changes, can the team predict what else will change?
 
 <FractalAuditDemo />
 
-Treat this as an audit, not a score. A “yes” is not automatically better; sometimes the right answer is a deliberate exception. The useful outcome is knowing which rules are shared, where they stop, and why.
+Use the checklist to guide an audit, not to give the product a score. A deliberate exception can be the right choice. The goal is to know which rules are shared, where they stop, and why.
 
-![Romanesco broccoli shows repeated geometry across several scales—a useful visual analogy, even though living forms are more complex than a single rule.](/images/articles/nature-shipped-it-first/romanesco.jpg)
+![Romanesco broccoli shows repeated geometry across several scales, a useful visual analogy even though living forms are more complex than a single rule.](/images/articles/nature-shipped-it-first/romanesco.jpg)
 
-## Zoom out
+## The useful lesson
 
-Nature makes repeated structure easy to see. Product design can borrow that idea without claiming nature and interfaces work the same way.
+Nature makes repeating patterns easy to see. We can borrow that idea without claiming that plants and interfaces grow in the same way.
 
-Build a small set of relationships that can recur: spacing, type, component behavior, and layout hierarchy. Let those rules travel across the product, and make exceptions explicit. The result is not an infinitely self-similar interface. It is a system people can understand, extend, and change without starting from scratch on every screen.
+Build a few clear relationships for spacing, type, component behavior, and layout. Let them recur where they fit, and make exceptions explicit. That gives the product a structure a team can extend and users can learn.
 
-One rule will not solve every design problem. The right shared rules can make a lot of them easier.
+The goal is not to make every screen a copy of every other screen. It is to make the rules between them easier to see.
