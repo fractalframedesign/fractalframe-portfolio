@@ -50,6 +50,8 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 12px);
+  /* Corner for the shared Card component (rounded-card). The site uses 20px; this area keeps its 24px */
+  --radius-card: 1.5rem;
 
   /* Shell header accents. Each project's theme.css sets --accent-1 and --accent-2 */
   --color-accent-1: var(--accent-1);

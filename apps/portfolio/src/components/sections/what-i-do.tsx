@@ -22,7 +22,6 @@ import {
   useState,
 } from "react";
 
-import SectionTitle from "@/components/section-title";
 import { cn } from "@/lib/utils";
 
 /* Colours come from the .what-i-do tokens in globals.css. --primary is the accent
@@ -1143,7 +1142,7 @@ function Frontend() {
         <div
           ref={stage}
           aria-hidden
-          className="what-i-do-grid grid h-36 place-items-center rounded-[10px] border"
+          className="what-i-do-grid grid h-36 place-items-center rounded-[10px]"
         >
           {/* grab it: lifts on press, rubber-bands at the edges, springs home with the throw's speed */}
           <motion.div
@@ -1233,13 +1232,13 @@ function Decode({ text }: { text: string }) {
     return () => clearInterval(id);
   }, [text, reduce]);
   return (
-    <SectionTitle>
+    <h2 className="md:text-section text-3xl">
       <span className="sr-only">{text}</span>
       <span aria-hidden className="relative block whitespace-nowrap">
         <span className="invisible">{text}</span>
         <span className="absolute inset-0">{out}</span>
       </span>
-    </SectionTitle>
+    </h2>
   );
 }
 

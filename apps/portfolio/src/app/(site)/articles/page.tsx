@@ -14,9 +14,10 @@ export default async function ArticlesPage() {
 
   return (
     <>
-      <section className="hero-padding">
-        <div className="container flex flex-col gap-5">
-          <h1 className="text-3xl md:text-4xl">Stories & notes</h1>
+      {/* Short bottom gap: the List/Grid switch belongs to this header */}
+      <section className="hero-padding pb-10!">
+        <div className="bigger-container flex flex-col gap-5">
+          <h1 className="md:text-title text-4xl">Stories & notes</h1>
           <p className="text-muted-foreground max-w-xl text-lg leading-relaxed">
             Notes on product design, design systems, and clear thinking.
           </p>
@@ -26,7 +27,8 @@ export default async function ArticlesPage() {
       <ArticlesList
         articles={articles}
         showPinIcon
-        containerSize="standard"
+        showViewToggle
+        priority
         className="pt-0!"
       />
     </>

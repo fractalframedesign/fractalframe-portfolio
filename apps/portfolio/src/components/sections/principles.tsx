@@ -2,7 +2,6 @@
 
 import { motion } from 'motion/react';
 
-import SectionTitle from '@/components/section-title';
 
 const principles = [
   {
@@ -32,13 +31,13 @@ const principles = [
   },
 ];
 
-/** `handwritten` matches the home page's section titles */
-export function Principles({ handwritten = false }: { handwritten?: boolean }) {
+/** `sectionTitle` uses the home page's large section heading (34px) */
+export function Principles({ sectionTitle = false }: { sectionTitle?: boolean }) {
   return (
-    <div className="space-y-8 md:space-y-10">
+    <div className="space-y-8 text-pretty md:space-y-10">
       <div className="max-w-2xl space-y-3">
-        {handwritten ? (
-          <SectionTitle>Principles</SectionTitle>
+        {sectionTitle ? (
+          <h2 className="md:text-section text-3xl">Principles</h2>
         ) : (
           <motion.h2
             className="text-2xl leading-none"
@@ -50,7 +49,7 @@ export function Principles({ handwritten = false }: { handwritten?: boolean }) {
             Principles
           </motion.h2>
         )}
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <p className="text-muted-foreground text-lg leading-relaxed text-balance">
           Five principles guide how I approach design engineering.
         </p>
       </div>

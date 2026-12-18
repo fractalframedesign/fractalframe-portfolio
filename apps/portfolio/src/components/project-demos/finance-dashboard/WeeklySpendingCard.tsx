@@ -25,7 +25,7 @@ const defaultDays: DayValue[] = [
 ]
 
 export function WeeklySpendingCard({
-  total = 'AED 764.00',
+  total = '¥30,560',
   days = defaultDays,
   defaultSelected = 'F',
 }: WeeklySpendingCardProps) {
@@ -56,7 +56,7 @@ export function WeeklySpendingCard({
               <span
                 className={cn(
                   'flex h-5 w-5 items-center justify-center rounded-full text-xs font-semibold transition-colors',
-                  isSelected ? 'bg-destructive text-destructive-foreground' : 'text-muted-foreground',
+                  isSelected ? 'bg-(--destructive-deep) text-destructive-foreground' : 'text-muted-foreground',
                 )}
               >
                 {day.label}

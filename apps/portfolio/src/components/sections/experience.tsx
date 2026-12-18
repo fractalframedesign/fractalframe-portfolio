@@ -3,7 +3,6 @@
 import { motion } from 'motion/react';
 import Link from 'next/link';
 
-import SectionTitle from '@/components/section-title';
 
 const experiences = [
   {
@@ -50,7 +49,7 @@ const Experience = () => {
   return (
     <section className="container">
       <div className="mx-auto max-w-2xl space-y-8">
-        <SectionTitle>Professional journey</SectionTitle>
+        <h2 className="md:text-section text-3xl">Professional journey</h2>
         <motion.ul
           className="divide-y border-y"
           variants={listVariants}
@@ -62,18 +61,19 @@ const Experience = () => {
             <motion.li
               key={exp.company}
               variants={itemVariants}
-              className="flex items-start justify-between gap-4 py-4"
+              // Baseline: the date sits on the same line as the company name
+              className="flex items-baseline justify-between gap-4 py-4"
             >
               <div>
                 <Link
                   href={exp.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-underline leading-snug"
+                  className="link-underline font-display font-weight-display text-lg leading-snug"
                 >
                   {exp.company}
                 </Link>
-                <p className="text-muted-foreground leading-snug">{exp.role}</p>
+                <p className="text-muted-foreground text-base leading-snug">{exp.role}</p>
               </div>
               <p className="text-muted-foreground shrink-0 text-sm tabular-nums">
                 {exp.period}

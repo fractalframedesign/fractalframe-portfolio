@@ -31,10 +31,10 @@ export const LOCATION = {
 };
 
 /** Showcase projects on the home page Highlights row, in order */
+// Shipped work first; the password-locked fintech kit stays on /projects
 export const HIGHLIGHT_PROJECT_SLUGS = [
-  'fintech-components',
+  'rakuten-link',
   'finance-dashboard',
-  'smart-home-dashboard',
 ] as const;
 
 /** Articles in the home page Writing list, in order */
@@ -61,3 +61,29 @@ export const PROJECT_CATEGORY_LABELS: Record<string, string> = {
   personal: 'Personal Project',
   upcoming: 'Upcoming Project',
 };
+
+/** About page photo bento, in order: tall left, then top right, then bottom right */
+export const ABOUT_PHOTOS = [
+  {
+    image: {
+      src: '/images/about/bridge.webp',
+      alt: 'The Golden Gate Bridge over the bay in warm afternoon light',
+      position: 'object-center',
+    },
+  },
+  {
+    image: {
+      src: '/images/about/coding.webp',
+      alt: 'A person in a red cap writing code on a laptop',
+      position: 'object-center',
+    },
+  },
+  {
+    image: {
+      src: '/images/about/dog.webp',
+      alt: 'A French bulldog resting on a wicker chair',
+      // Keeps the face in view when the tall photo is cropped to a wide slot
+      position: 'object-[50%_30%]',
+    },
+  },
+] as const;

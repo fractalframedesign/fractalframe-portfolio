@@ -29,7 +29,7 @@ export function Pre({
 
   return (
     <div className="not-prose bigger-container">
-      <div className="bg-card relative rounded-3xl border shadow-xs [&_.shiki_span]:text-[var(--shiki-light)] dark:[&_.shiki_span]:text-[var(--shiki-dark)] [&_[data-line]]:inline-block [&_[data-line]]:w-full">
+      <div className="bg-card relative rounded-card border shadow-xs [&_.shiki_span]:text-[var(--shiki-light)] dark:[&_.shiki_span]:text-[var(--shiki-dark)] [&_[data-line]]:inline-block [&_[data-line]]:w-full">
         <pre
           ref={preRef}
           className={cn(

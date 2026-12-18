@@ -11,10 +11,10 @@ type TileProps = {
 }
 
 const toneClasses: Record<NonNullable<TileProps['tone']>, string> = {
-  dark: 'bg-card border border-border',
-  violet:
-    'bg-gradient-to-br from-primary to-[color-mix(in_oklab,var(--primary)_70%,var(--background))] border border-primary/40',
-  rose: 'bg-gradient-to-br from-destructive to-[color-mix(in_oklab,var(--destructive)_75%,var(--background))] border border-destructive/40',
+  dark: 'bg-(--glass) backdrop-blur-2xl backdrop-saturate-150',
+  // Deep brand shades so white text reads at 4.5:1 or more, in light and dark
+  violet: 'bg-gradient-to-br from-(--primary-deep) to-(--primary-deeper) text-primary-foreground',
+  rose: 'bg-gradient-to-br from-(--destructive-deep) to-(--destructive-deeper) text-destructive-foreground',
 }
 
 export function Tile({ children, className, tone = 'dark', as = 'div', onClick }: TileProps) {
@@ -23,9 +23,9 @@ export function Tile({ children, className, tone = 'dark', as = 'div', onClick }
     <Comp
       onClick={onClick}
       className={cn(
-        'relative flex flex-col rounded-[1.75rem] p-5 text-left transition-colors duration-200',
+        'relative flex flex-col rounded-[1.75rem] p-5 text-left shadow-(--glass-shadow) transition-transform duration-200',
         toneClasses[tone],
-        onClick && 'cursor-pointer hover:border-foreground/20',
+        onClick && 'cursor-pointer hover:-translate-y-0.5',
         className,
       )}
     >

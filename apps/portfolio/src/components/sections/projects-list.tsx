@@ -5,9 +5,11 @@ import { motion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { hasCoverStage } from '@/lib/cover-stages';
 import type { ProjectFrontmatter } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
+import ProjectCoverStage from './project/project-cover-stage';
 import ProjectImagePlaceholder from './project/project-image-placeholder';
 
 type ListedProject = ProjectFrontmatter & { locked?: boolean };
@@ -29,14 +31,16 @@ const ProjectRow = ({ project }: { project: ListedProject }) => (
         target: '_blank',
         rel: 'noopener noreferrer',
       })}
-      className="group focus-visible:ring-ring focus-visible:ring-offset-background block space-y-5 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
+      className="group focus-visible:ring-ring focus-visible:ring-offset-background block space-y-5 rounded-card outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
     >
       {/* Centred, so a project can show a small logo (wrapperClassName) instead
           of a full image. A locked project shows no picture, like its locked page */}
       {!project.locked && (
-        <span className="bg-muted outline-foreground/10 flex aspect-video items-center justify-center overflow-hidden rounded-2xl outline -outline-offset-1">
+        <span className="bg-muted outline-foreground/10 flex aspect-video items-center justify-center overflow-hidden rounded-card outline -outline-offset-1">
           <span className={cn('relative size-full', project.wrapperClassName)}>
-            {project.imagePlaceholder ? (
+            {hasCoverStage(project.slug) ? (
+              <ProjectCoverStage slug={project.slug} inert />
+            ) : project.imagePlaceholder ? (
               <ProjectImagePlaceholder
                 label="Project image placeholder"
                 decorative

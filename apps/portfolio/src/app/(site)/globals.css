@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 @plugin '@tailwindcss/typography';
 @import '../../styles/drawing.css';
+@import './selection.css';
 /* The playground experiments live in a package, so Tailwind is told to read their classes */
 @source '../../../../../packages/playground/src';
 
@@ -9,7 +10,7 @@
 
 @theme inline {
   /* StyleGlide */
-  --display-weight: 600;
+  --display-weight: 600; /* Headings: semibold, tightly tracked */
   --text-weight: 500;
   --font-display: var(--font-inter);
   --font-text: var(--font-inter);
@@ -43,6 +44,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
   --color-success-text: var(--success-text);
   --color-success-hover: var(--success-hover);
   --color-accent-foreground: var(--accent-foreground);
@@ -60,6 +62,11 @@
 
   /* Design system tokens */
   --color-primary-base: var(--primary-base);
+  /* Selected states (UI Stacks' select tokens), built from the accent */
+  --color-select: var(--select);
+  --color-select-soft: var(--select-soft);
+  --color-select-text: var(--select-text);
+  --color-select-line: var(--select-line);
   --color-primary-inactive: var(--primary-inactive);
   --color-primary-subtle: var(--primary-subtle);
   --color-primary-darker: var(--primary-darker);
@@ -88,6 +95,15 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  /* One corner for every card and image tile on the site (rounded-card) */
+  --radius-card: 20px;
+  /* Type scale: page titles and section headings (body sizes use Tailwind's text-sm/base/lg/2xl) */
+  --text-title: 2.625rem;
+  --text-title--line-height: 1.1;
+  --text-section: 2.125rem;
+  --text-section--line-height: 1.2;
+  /* Kendi's motion curve: fast start, long soft settle, no overshoot (ease-out-quint) */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   --animate-caret-blink: caret-blink 1.25s ease-out infinite;
@@ -122,29 +138,29 @@
 
 :root {
   --radius: 0.375rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0 0);
+  --background: oklch(0.973 0.001 286); /* Studio: soft grey canvas */
+  --foreground: oklch(0.21 0.006 286); /* #18181b */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0 0);
+  --card-foreground: oklch(0.21 0.006 286);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0 0);
-  --primary: oklch(0.141 0 0);
+  --popover-foreground: oklch(0.21 0.006 286);
+  --primary: oklch(0.21 0.006 286);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.968 0 0);
-  --secondary-foreground: oklch(0.141 0 0);
-  --muted: oklch(0.968 0 0);
-  --muted-foreground: oklch(0.552 0.016 286);
-  --accent: oklch(0.968 0 0);
-  --accent-foreground: oklch(0.21 0 0);
+  --secondary: oklch(0.955 0.002 286); /* Studio: soft fill */
+  --secondary-foreground: oklch(0.21 0.006 286);
+  --muted: oklch(0.955 0.002 286);
+  --muted-foreground: oklch(0.442 0.017 286); /* #52525b on-surface-muted */
+  --accent: oklch(0.93 0.003 286);
+  --accent-foreground: oklch(0.21 0.006 286);
   --destructive: oklch(0.577 0.245 27.33);
   --destructive-foreground: oklch(0.985 0 0);
   --success: oklch(0.586 0.166 142.5);
   /* Green for text: 5.15:1 on white, 4.72:1 on muted surfaces */
   --success-text: oklch(0.52 0.166 142.5);
   --success-hover: oklch(0.507 0.145 142.5);
-  --border: oklch(0.918 0 0);
-  --input: oklch(0.918 0 0);
-  --ring: oklch(0.21 0 0);
+  --border: transparent; /* Studio: soft fills in place of lines */
+  --input: oklch(0.871 0.006 286); /* #d4d4d8 border-strong */
+  --ring: oklch(0.21 0.006 286);
   --logo: #131313;
   --chart-1: oklch(0.646 0.177 36);
   --chart-2: oklch(0.6 0.1 179);
@@ -157,15 +173,15 @@
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.968 0 0);
   --sidebar-accent-foreground: oklch(0.141 0 0);
-  --sidebar-border: oklch(0.918 0 0);
+  --sidebar-border: transparent;
   --sidebar-ring: oklch(0.705 0.015 286);
 
   /* Primary — blue */
-  --primary-base: oklch(0.664 0.172 222);      /* #1DA6F6 blue 500 */
-  --primary-inactive: oklch(0.977 0.012 220);  /* #F0F8FF blue 50 */
-  --primary-subtle: oklch(0.955 0.030 218);    /* #DFF0FF blue 100 */
-  --primary-darker: oklch(0.354 0.108 239);    /* #045288 blue 800 */
-  --primary-dark: oklch(0.212 0.070 242);      /* #072B4A blue 950 */
+  --primary-base: oklch(0.56 0.214 262);       /* #1e69f0 UI Stacks blue */
+  --primary-inactive: oklch(0.97 0.014 262);
+  --primary-subtle: oklch(0.93 0.038 262);
+  --primary-darker: oklch(0.42 0.17 263);
+  --primary-dark: oklch(0.27 0.1 265);
 
   /* Background */
   --bg-base: oklch(1 0 0);                     /* #FFFFFF base white */
@@ -179,13 +195,13 @@
   --border-inactive: oklch(0.816 0 0);         /* #CCCCCC boulder 200 */
 
   /* Text */
-  --text-base: oklch(0.141 0 0);               /* #22222A boulder 950 */
-  --text-subtle: oklch(0.552 0.016 286);       /* #757575 boulder 500 */
+  --text-base: oklch(0.21 0.006 286);
+  --text-subtle: oklch(0.442 0.017 286);
   --text-soft: oklch(0.704 0 0);               /* #A8A8A8 boulder 300 */
   --text-inactive: oklch(0.816 0 0);           /* #CCCCCC boulder 200 */
 
   /* Icon */
-  --icon-base: oklch(0.141 0 0);               /* #22222A boulder 950 */
+  --icon-base: oklch(0.21 0.006 286);
   --icon-subtle: oklch(0.704 0 0);             /* #A8A8A8 boulder 300 */
   --icon-on-color: oklch(1 0 0);               /* #FFFFFF white */
   --icon-inactive: oklch(0.816 0 0);           /* #CCCCCC boulder 200 */
@@ -193,31 +209,31 @@
   /* Alert */
   --success-base: oklch(0.586 0.166 142.5);    /* green 500 */
   --error-base: oklch(0.577 0.245 27.33);      /* #F14C43 red 500 */
-  --info-base: oklch(0.664 0.172 222);         /* #1DA6F6 blue 500 */
+  --info-base: oklch(0.56 0.214 262);
   --warning-base: oklch(0.648 0.223 43);       /* #F65E1D orange 500 */
 }
 
 .dark {
-  --background: oklch(0.141 0 0);
+  --background: oklch(0.205 0.004 286);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.141 0 0);
+  --card: oklch(0.27 0.005 286);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.141 0 0);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.985 0 0);
   --primary-foreground: oklch(0.21 0 0);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.24 0.004 286);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
+  --muted: oklch(0.24 0.004 286);
   --muted-foreground: oklch(0.705 0.015 286);
-  --accent: oklch(0.269 0 0);
+  --accent: oklch(0.32 0.006 286);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.577 0.245 27.33);
   --destructive-foreground: oklch(0.985 0 0);
   --success: oklch(0.723 0.191 142.5);
   --success-text: oklch(0.723 0.191 142.5);
   --success-hover: oklch(0.586 0.166 142.5);
-  --border: oklch(0.269 0 0);
+  --border: transparent;
   --input: oklch(0.269 0 0);
   --ring: oklch(0.87 0 0);
   --logo: #dedede;
@@ -232,15 +248,15 @@
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-border: transparent;
   --sidebar-ring: oklch(0.552 0.016 286);
 
   /* Primary — blue */
-  --primary-base: oklch(0.664 0.172 222);
-  --primary-inactive: oklch(0.192 0.040 232);
-  --primary-subtle: oklch(0.228 0.052 230);
-  --primary-darker: oklch(0.775 0.130 220);
-  --primary-dark: oklch(0.875 0.085 218);
+  --primary-base: oklch(0.68 0.17 260); /* UI Stacks blue, lifted for dark */
+  --primary-inactive: oklch(0.2 0.05 262);
+  --primary-subtle: oklch(0.25 0.07 262);
+  --primary-darker: oklch(0.8 0.11 258);
+  --primary-dark: oklch(0.89 0.06 255);
 
   /* Background */
   --bg-base: oklch(0.141 0 0);
@@ -356,6 +372,9 @@
 
 body {
     @apply bg-background text-foreground font-text font-weight-text;
+    /* Inter loads with its optical size axis; keep every text at the standard
+       cut unless it asks for Display (the footer name) */
+    font-optical-sizing: none;
   }
   h1,
   h2,
@@ -394,19 +413,29 @@ body {
   .hero-padding {
     @apply py-15 md:py-20 lg:py-30;
   }
-  /* Panel edge and face: a light that follows the pointer (--x, --y) */
+  /* Panel edge and face. At rest: a plain 1px edge on a card face. */
   .what-i-do-edge {
-    border-radius: 20px;
+    border-radius: var(--radius-card);
     box-shadow: var(--panel-shadow);
-    background:
-      radial-gradient(260px circle at var(--x, -300px) var(--y, -300px), var(--primary), transparent 70%),
-      color-mix(in srgb, var(--muted-foreground) 18%, transparent);
+    background: color-mix(in srgb, var(--muted-foreground) 18%, transparent);
   }
   .what-i-do-face {
-    border-radius: 19px;
-    background:
-      radial-gradient(420px circle at var(--x, -500px) var(--y, -500px), color-mix(in srgb, var(--primary) 7%, transparent), transparent 65%),
-      var(--card);
+    border-radius: calc(var(--radius-card) - 1px);
+    background: var(--card);
+  }
+  /* A light that follows the pointer (--x, --y), only while a mouse is over the
+     panel, so it never stays behind after the pointer leaves or after a tap */
+  @media (hover: hover) and (prefers-contrast: no-preference) {
+    .what-i-do-edge:hover {
+      background:
+        radial-gradient(260px circle at var(--x, -300px) var(--y, -300px), var(--primary), transparent 70%),
+        color-mix(in srgb, var(--muted-foreground) 18%, transparent);
+    }
+    .what-i-do-edge:hover .what-i-do-face {
+      background:
+        radial-gradient(420px circle at var(--x, -500px) var(--y, -500px), color-mix(in srgb, var(--primary) 7%, transparent), transparent 65%),
+        var(--card);
+    }
   }
   .what-i-do-grid {
     background-image:
@@ -461,14 +490,15 @@ body {
   padding-inline: max(1rem, calc(50% - 21rem));
 }
 
+/* The wide page width: 1200px of content plus the side padding */
 @utility bigger-container {
   margin-inline: auto;
   padding-inline: 1rem;
   @media (width >= --theme(--breakpoint-sm)) {
     max-width: none;
   }
-  @media (width >= 952px) {
-    max-width: 952px;
+  @media (width >= 1232px) {
+    max-width: 1232px;
   }
 }
 

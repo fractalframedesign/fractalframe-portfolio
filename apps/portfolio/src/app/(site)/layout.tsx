@@ -27,6 +27,8 @@ const sourceSerif4 = Source_Serif_4({
 
 const inter = Inter({
   subsets: ['latin'],
+  // Optical size axis: lets the footer name use Inter Display (opsz 32)
+  axes: ['opsz'],
   variable: '--font-inter',
   display: 'swap',
 });
@@ -41,7 +43,7 @@ const caveat = Caveat({
 
 const siteTitle = 'Kiran Pingle';
 const siteDescription =
-  'Portfolio of Kiran Pingle — Product Designer and Design Engineer with 20 years of experience building products that are as clear to use as they are to look at.';
+  'Portfolio of Kiran Pingle — Product Design Director and Design Engineer with 18+ years of experience building products that are as clear to use as they are to look at.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -56,6 +58,7 @@ export const metadata: Metadata = {
     'TypeScript',
     'TailwindCSS',
     'Portfolio',
+    'Product Design Director',
     'Product Designer',
     'Design Engineer',
     'Web Development',
@@ -64,6 +67,8 @@ export const metadata: Metadata = {
   creator: 'Kiran Pingle',
   publisher: 'Kiran Pingle',
   manifest: '/favicon/site.webmanifest',
+  // Added to an iPhone Home Screen, the site opens full screen with no browser bars
+  appleWebApp: { capable: true, title: 'Kiran Pingle', statusBarStyle: 'default' },
   robots: {
     index: true,
     follow: true,
