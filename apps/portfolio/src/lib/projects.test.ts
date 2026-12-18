@@ -82,6 +82,9 @@ describe('getPublishedProjects', () => {
 
     expect(all.some((project) => project.draft)).toBe(true);
     expect(published.some((project) => project.draft)).toBe(false);
-    expect(published.map((project) => project.slug)).toContain('rakuten-link');
+    const slugs = published.map((project) => project.slug);
+    expect(slugs).toContain('finance-dashboard');
+    // Rakuten Link is hidden (draft) for now, not deleted
+    expect(slugs).not.toContain('rakuten-link');
   });
 });

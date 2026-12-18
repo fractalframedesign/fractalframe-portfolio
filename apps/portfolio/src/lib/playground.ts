@@ -62,7 +62,7 @@ export const PLAYGROUND_TUNNEL_ITEMS = [
   },
   { title: 'Sonic', image: '/images/home/hero-previews/sonic.webp' },
   { title: 'Stellar', image: '/images/home/hero-previews/stellar.webp' },
-  { title: 'Rakuten Link', image: '/images/projects/rakuten-link/cover.png' },
+  { title: 'Smart home', image: '/images/home/hero-previews/smart-home.webp' },
   { title: 'Streamline', image: '/images/home/hero-previews/streamline.webp' },
   { title: 'Nature', image: '/images/home/hero-previews/nature.webp' },
 ];
@@ -122,8 +122,8 @@ export const PLAYGROUND_PROCESS = [
     description:
       'Before any screens, I sit with the people who will use the product and the team who will build it, until the real problem is clear.',
     image: {
-      src: '/images/projects/rakuten-link/cover.png',
-      alt: 'Rakuten Link calling and messaging screens',
+      src: '/images/home/hero-previews/smart-home.webp',
+      alt: 'Smart home dashboard with device usage and climate controls',
     },
   },
   {

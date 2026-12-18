@@ -15,7 +15,7 @@ import {
   PLAYGROUND_TAGS,
   PLAYGROUND_TUNNEL_ITEMS,
 } from '@/lib/playground';
-import { getProjectsBySlugs } from '@/lib/projects';
+import { getProjectsBySlugs, isPublished } from '@/lib/projects';
 
 export const metadata: Metadata = {
   title: 'Playground',
@@ -24,7 +24,8 @@ export const metadata: Metadata = {
 };
 
 export default async function PlaygroundPage() {
-  const projects = await getProjectsBySlugs(PLAYGROUND_CAROUSEL_SLUGS);
+  // Hidden (draft) projects have no page, so they get no card either
+  const projects = (await getProjectsBySlugs(PLAYGROUND_CAROUSEL_SLUGS)).filter(isPublished);
   const carouselItems = [
     ...projects.map((project) => ({
       title: project.name,
@@ -76,7 +77,7 @@ export default async function PlaygroundPage() {
       </article>
 
       <article className="bigger-container section-padding space-y-5">
-        <div className="bg-card flex aspect-video items-center rounded-3xl border p-4 md:p-8">
+        <div className="bg-card flex aspect-video items-center rounded-card border p-4 md:p-8">
           <DotWordmark word="KIRAN" />
         </div>
         <div className="space-y-2">
@@ -89,7 +90,7 @@ export default async function PlaygroundPage() {
       </article>
 
       <article className="bigger-container section-padding space-y-5">
-        <div className="bg-card overflow-hidden rounded-3xl border p-6 md:p-10">
+        <div className="bg-card overflow-hidden rounded-card border p-6 md:p-10">
           <DepthCarousel
             label="Selected work, one card at a time"
             items={carouselItems}
@@ -116,7 +117,7 @@ export default async function PlaygroundPage() {
       </article>
 
       <article className="bigger-container section-padding space-y-5">
-        <div className="bg-card rounded-3xl border p-4 md:p-10">
+        <div className="bg-card rounded-card border p-4 md:p-10">
           <FollowAccordion items={PLAYGROUND_PROCESS} />
         </div>
         <div className="space-y-2">
