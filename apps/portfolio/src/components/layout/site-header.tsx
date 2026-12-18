@@ -40,10 +40,11 @@ function NavLink({ link, isActive }: NavLinkProps) {
       asChild
       variant="ghost"
       size="sm"
-      // 40px tall and pill-shaped, matching the buttons on the right of the bar.
-      // The current page wears the accent's selection colours.
+      // 40px tall and pill-shaped, matching the buttons on the right of the bar
+      // (44px with a 20px icon below md, for touch). The current page wears the
+      // accent's selection colours.
       className={cn(
-        'group h-10 rounded-full px-3 max-sm:gap-0 sm:px-4',
+        'group h-10 rounded-full px-3 max-md:h-11 max-sm:gap-0 sm:px-4',
         isActive &&
           'bg-select-soft text-select-text hover:bg-select-soft hover:text-select-text dark:ring-1 dark:ring-foreground/15',
       )}
@@ -55,7 +56,7 @@ function NavLink({ link, isActive }: NavLinkProps) {
       >
         <Icon
           aria-hidden="true"
-          className="transition-[fill] duration-200 group-hover:fill-current group-focus-visible:fill-current"
+          className="size-4 transition-[fill] duration-200 group-hover:fill-current max-md:size-5 group-focus-visible:fill-current"
         />
         {/* Animating the column from 0fr to 1fr opens the name smoothly */}
         <span
