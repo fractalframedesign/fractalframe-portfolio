@@ -9,7 +9,7 @@
   --ss-well: var(--background);
   --ss-text-strong: var(--foreground);
   --ss-text: var(--muted-foreground);
-  --ss-text-faint: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+  --ss-text-faint: color-mix(in oklab, var(--muted-foreground) 85%, transparent);
   --ss-line: var(--border);
   --ss-line-faint: color-mix(in oklab, var(--border) 60%, transparent);
   --ss-ink-1: color-mix(in oklab, var(--foreground) 7%, transparent);

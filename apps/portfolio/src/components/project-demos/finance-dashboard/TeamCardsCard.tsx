@@ -87,7 +87,7 @@ export function TeamCardsCard({ cards = defaultCards }: { cards?: TeamCard[] }) 
               onClick={() => setActive(i)}
               className={cn(
                 'flex w-full items-center gap-3 py-2.5 text-left transition-opacity',
-                i !== active && 'opacity-60 hover:opacity-100',
+                i !== active && 'opacity-80 hover:opacity-100',
               )}
             >
               <span className={cn('grid h-9 w-14 place-items-center rounded-lg font-mono text-xs shadow-(--pill-shadow)', item.face)}>

@@ -17,10 +17,10 @@ export function BudgetUsedCard({
     <Tile tone="violet" className="justify-between gap-4">
       <div>
         <p className="text-2xl font-semibold">{savedToday}</p>
-        <p className="mt-1 text-xs tracking-wide text-foreground/70">SAVED TODAY</p>
+        <p className="mt-1 text-xs tracking-wide opacity-85">SAVED TODAY</p>
       </div>
 
-      <div className="h-2 w-full overflow-hidden rounded-full bg-foreground/20">
+      <div className="h-2 w-full overflow-hidden rounded-full bg-current/20">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${usedPercent}%` }}
@@ -31,7 +31,7 @@ export function BudgetUsedCard({
 
       <div>
         <p className="text-3xl font-bold">{usedPercent}%</p>
-        <p className="mt-1 text-xs tracking-wide text-foreground/70">USED FROM BUDGET</p>
+        <p className="mt-1 text-xs tracking-wide opacity-85">USED FROM BUDGET</p>
       </div>
     </Tile>
   )

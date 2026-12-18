@@ -24,7 +24,7 @@ export function SharePayCard({ last4 = '2422', balance = '¥203,560' }: SharePay
       <div className="flex items-end justify-between">
         <div>
           <p className="text-sm text-foreground/70">SHARE Pay</p>
-          <p className="text-xs text-foreground/50">**** {last4}</p>
+          <p className="text-xs text-foreground/60">**** {last4}</p>
         </div>
         <motion.div whileTap={{ scale: 0.9 }}>
           <button

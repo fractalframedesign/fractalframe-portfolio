@@ -45,7 +45,7 @@ export function LatestTransactionCard({
             </span>
           )}
         </div>
-        <span className="text-sm font-medium text-primary">Splitted</span>
+        <span className="text-sm font-medium text-(--primary-text)">Splitted</span>
       </div>
 
       <div>

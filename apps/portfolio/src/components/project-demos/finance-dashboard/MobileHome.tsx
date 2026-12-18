@@ -176,7 +176,7 @@ function TxnRow({ name, detail, amount, income, icon: Icon }: Txn) {
         <p className="font-medium">{name}</p>
         <p className="text-xs text-muted-foreground">{detail}</p>
       </div>
-      <p className={cn('text-sm font-medium tabular-nums', income && 'text-primary')}>
+      <p className={cn('text-sm font-medium tabular-nums', income && 'text-(--primary-text)')}>
         {amount}
       </p>
     </li>
@@ -302,7 +302,7 @@ function SlideToSend({
         style={{ scaleX: collapsed ? 1 : fill }}
       />
       <motion.span
-        className="absolute inset-0 flex items-center justify-center pl-12 text-lg font-semibold text-primary"
+        className="absolute inset-0 flex items-center justify-center pl-12 text-lg font-semibold text-(--primary-text)"
         style={{ opacity: fade }}
       >
         {label}
@@ -434,7 +434,7 @@ function SendScreen({
         <button
           type="button"
           onClick={onBack}
-          className="relative -ml-2 flex items-center gap-0.5 justify-self-start text-primary"
+          className="relative -ml-2 flex items-center gap-0.5 justify-self-start text-(--primary-text)"
         >
           <ChevronLeft className="size-6" />
           Home
@@ -644,7 +644,7 @@ export function MobileHome({
               <button
                 type="button"
                 onClick={() => update({ screen: 'activity' })}
-                className="relative text-sm text-primary"
+                className="relative text-sm text-(--primary-text)"
               >
                 See all
                 <Touch on={pressing === 'see-all'} />
@@ -673,7 +673,7 @@ export function MobileHome({
             <button
               type="button"
               onClick={() => update({ screen: 'home' })}
-              className="relative -ml-2 flex items-center gap-0.5 justify-self-start text-primary"
+              className="relative -ml-2 flex items-center gap-0.5 justify-self-start text-(--primary-text)"
             >
               <ChevronLeft className="size-6" />
               Home
@@ -741,7 +741,7 @@ export function MobileHome({
                 onClick={() => setTab(label)}
                 aria-current={tab === label ? 'page' : undefined}
                 className={cn(
-                  'flex w-full flex-col items-center gap-1 text-[10px] font-medium transition-[color] duration-150 motion-reduce:transition-none',
+                  'flex w-full flex-col items-center gap-1 text-[11px] font-medium transition-[color] duration-150 motion-reduce:transition-none',
                   tab === label ? 'text-primary' : 'text-muted-foreground',
                 )}
               >

@@ -73,7 +73,7 @@ const Demo = ({
   <div
     data-project="finance"
     data-preview="finance"
-    className={cn('bg-background bg-(image:--canvas) text-foreground overflow-hidden rounded-3xl', className)}
+    className={cn('bg-background bg-(image:--canvas) text-foreground overflow-hidden rounded-card', className)}
   >
     {children}
   </div>
@@ -104,7 +104,7 @@ const Prose = ({
 };
 
 const Body = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-muted-foreground text-lg leading-relaxed">{children}</p>
+  <p className="text-muted-foreground text-lg leading-relaxed text-pretty">{children}</p>
 );
 
 /** Finance Dashboard's page body: the brief, decisions with live cards, the demo, then the thinking */
@@ -133,7 +133,8 @@ export default function FinanceDashboardStory() {
           </div>
         </Prose>
         <div className="bigger-container">
-          <Demo className="grid gap-4 p-4 md:grid-cols-3 md:p-6">
+          {/* Concentric corners: frame = tile corner (28px) + padding (16px, 24px from md) */}
+          <Demo className="grid gap-4 rounded-[2.75rem] p-4 md:grid-cols-3 md:rounded-[3.25rem] md:p-6">
             <WeeklySpendingCard />
             <BudgetUsedCard />
             <SpendingBreakdownCard />

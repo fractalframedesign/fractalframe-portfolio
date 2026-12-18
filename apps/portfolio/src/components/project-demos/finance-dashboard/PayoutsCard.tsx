@@ -95,7 +95,7 @@ export function PayoutsCard() {
               <span className="relative text-xs text-muted-foreground">{letter}</span>
               <span className="relative tabular-nums">{week.start + i}</span>
               {pays && (active ? (
-                <span className="relative rounded-full bg-foreground px-1.5 py-0.5 text-[10px] text-background tabular-nums">
+                <span className="relative rounded-full bg-foreground px-1.5 py-0.5 text-[11px] text-background tabular-nums">
                   ¥{Math.round(week.amounts[i] / 1000)}K
                 </span>
               ) : (

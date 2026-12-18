@@ -58,6 +58,15 @@
   --warning-text: oklch(from var(--brand-warning) 0.5 c h);
   --success-text: oklch(from var(--brand-success) 0.5 c h);
 
+  /* Deep brand shades for surfaces that carry white text (violet and rose tiles,
+     the selected-day chip): the plain brand colours are too light for white text */
+  --primary-deep: oklch(from var(--primary) 0.5 c h);
+  --primary-deeper: oklch(from var(--primary) 0.4 c h);
+  --destructive-deep: oklch(from var(--destructive) 0.52 c h);
+  --destructive-deeper: oklch(from var(--destructive) 0.42 c h);
+  /* Brand colour used as text on cards */
+  --primary-text: var(--primary);
+
   /* Glass look: a soft tinted canvas with frosted cards on top.
      The canvas tints come from the brand, so they recolour with it. */
   --canvas:
@@ -81,12 +90,15 @@
   --foreground: #f5f5f5;
   --card: #17171a;
   --secondary: #262629;
-  --muted-foreground: #8a8a8f;
+  /* Lighter than the light theme's grey so small labels pass 4.5:1 on dark cards */
+  --muted-foreground: #a1a1a6;
   --accent: oklch(from var(--primary) 0.3 0.09 h);
   --border: #262629;
   --chart-4: oklch(from var(--primary) 0.45 0.1 h);
   --warning-text: oklch(from var(--brand-warning) 0.8 c h);
   --success-text: var(--brand-success);
+  /* The brand violet is too dark to read as text on dark cards */
+  --primary-text: oklch(from var(--primary) 0.74 c h);
 
   --canvas:
     radial-gradient(55% 45% at 12% 6%, oklch(from var(--primary) 0.3 0.08 h), transparent),
