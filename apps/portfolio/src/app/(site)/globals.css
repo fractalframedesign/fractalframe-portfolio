@@ -400,19 +400,29 @@ body {
   .hero-padding {
     @apply py-15 md:py-20 lg:py-30;
   }
-  /* Panel edge and face: a light that follows the pointer (--x, --y) */
+  /* Panel edge and face. At rest: a plain 1px edge on a card face. */
   .what-i-do-edge {
     border-radius: 20px;
     box-shadow: var(--panel-shadow);
-    background:
-      radial-gradient(260px circle at var(--x, -300px) var(--y, -300px), var(--primary), transparent 70%),
-      color-mix(in srgb, var(--muted-foreground) 18%, transparent);
+    background: color-mix(in srgb, var(--muted-foreground) 18%, transparent);
   }
   .what-i-do-face {
     border-radius: 19px;
-    background:
-      radial-gradient(420px circle at var(--x, -500px) var(--y, -500px), color-mix(in srgb, var(--primary) 7%, transparent), transparent 65%),
-      var(--card);
+    background: var(--card);
+  }
+  /* A light that follows the pointer (--x, --y), only while a mouse is over the
+     panel, so it never stays behind after the pointer leaves or after a tap */
+  @media (hover: hover) and (prefers-contrast: no-preference) {
+    .what-i-do-edge:hover {
+      background:
+        radial-gradient(260px circle at var(--x, -300px) var(--y, -300px), var(--primary), transparent 70%),
+        color-mix(in srgb, var(--muted-foreground) 18%, transparent);
+    }
+    .what-i-do-edge:hover .what-i-do-face {
+      background:
+        radial-gradient(420px circle at var(--x, -500px) var(--y, -500px), color-mix(in srgb, var(--primary) 7%, transparent), transparent 65%),
+        var(--card);
+    }
   }
   .what-i-do-grid {
     background-image:
