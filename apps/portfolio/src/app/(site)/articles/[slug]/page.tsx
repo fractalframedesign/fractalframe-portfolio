@@ -24,7 +24,7 @@ function MdxImage({ src, alt }: ComponentPropsWithoutRef<'img'>) {
   return (
     <div className="not-prose bigger-container">
       <figure className="space-y-3">
-        <div className="bg-muted relative aspect-video overflow-hidden rounded-3xl">
+        <div className="bg-muted relative aspect-video overflow-hidden rounded-card">
           <Image src={String(src ?? '')} alt={alt ?? ''} fill className="object-cover" />
         </div>
         {alt && (
@@ -263,7 +263,6 @@ export default async function ArticlePage({
           showHeader
           headerTitle="Related stories"
           showReadAllLink={false}
-          containerSize="standard"
         />
       )}
     </>

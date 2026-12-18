@@ -44,13 +44,13 @@ describe('Writing', () => {
     expect(screen.getByText('About the second thing')).toBeTruthy();
   });
 
-  it('keeps a thumbnail box on every row so titles share one edge', () => {
+  it('shows a picture only for articles that have one', () => {
     const { container } = render(
       <Writing articles={[withImage, withoutImage]} />,
     );
 
-    expect(container.querySelectorAll('[data-thumbnail]')).toHaveLength(2);
-    // Only the article with an image shows one, and it is decorative
+    expect(container.querySelectorAll('[data-thumbnail]')).toHaveLength(1);
+    // The picture is decorative: the title already names the link
     const images = container.querySelectorAll('img');
     expect(images).toHaveLength(1);
     expect(images[0].getAttribute('alt')).toBe('');

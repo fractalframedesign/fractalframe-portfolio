@@ -27,6 +27,8 @@ const sourceSerif4 = Source_Serif_4({
 
 const inter = Inter({
   subsets: ['latin'],
+  // Optical size axis: lets the footer name use Inter Display (opsz 32)
+  axes: ['opsz'],
   variable: '--font-inter',
   display: 'swap',
 });

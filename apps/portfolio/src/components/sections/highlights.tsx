@@ -32,9 +32,9 @@ export default function Highlights({
               <Link
                 href={demo ?? project.href}
                 {...(demo && { target: '_blank', rel: 'noopener noreferrer' })}
-                className="group block space-y-3 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="group block space-y-3 rounded-card outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                <span className="bg-muted outline-foreground/10 relative block aspect-video overflow-hidden rounded-xl outline -outline-offset-1">
+                <span className="bg-muted outline-foreground/10 relative block aspect-video overflow-hidden rounded-card outline -outline-offset-1">
                   <Image
                     src={project.image}
                     alt=""

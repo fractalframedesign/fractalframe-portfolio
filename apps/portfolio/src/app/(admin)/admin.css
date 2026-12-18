@@ -72,6 +72,8 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 12px);
+  /* Corner for the shared Card component (rounded-card). The site uses 20px; this area keeps its 24px */
+  --radius-card: 1.5rem;
 }
 
 :root {

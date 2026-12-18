@@ -82,7 +82,7 @@ const Panel = ({
     data-project="finance"
     data-preview="finance"
     className={cn(
-      'bg-background text-foreground relative aspect-3/4 overflow-hidden rounded-3xl',
+      'bg-background text-foreground relative aspect-3/4 overflow-hidden rounded-card',
       className,
     )}
   >

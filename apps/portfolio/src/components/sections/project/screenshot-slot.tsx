@@ -21,7 +21,7 @@ export default function ScreenshotSlot({
     <figure
       aria-hidden="true"
       className={cn(
-        'text-muted-foreground border-border flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-6 text-center',
+        'text-muted-foreground border-border flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed p-6 text-center',
         className,
       )}
     >

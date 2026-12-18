@@ -14,6 +14,8 @@ const Navbar = () => {
       // Sun/moon switches light and dark
       themeToggle={<ThemeToggle />}
       className="fixed top-0 right-0 left-0"
+      // Same width and side padding as the page content, so the logo lines up with titles
+      widthClassName="bigger-container"
     />
   );
 };

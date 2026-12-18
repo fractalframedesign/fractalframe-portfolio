@@ -1,61 +1,100 @@
-import { ArrowRight } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
+'use client';
 
-import SectionTitle from '@/components/section-title';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Link from 'next/link';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+import StoryCard from '@/components/story-card';
+import { Button } from '@/components/ui/button';
 import type { ArticleFrontmatter } from '@/lib/types';
 
-/** Quiet list of recent articles for the home page */
+/**
+ * Recent articles for the home page as a carousel, after Kendi's Inspiration row:
+ * picture-on-top cards in one sideways row, the next card peeking at the edge.
+ * Swipe or scroll to move; the round buttons step one card at a time.
+ */
 export default function Writing({
   articles,
 }: {
   articles: ArticleFrontmatter[];
 }) {
+  const trackRef = useRef<HTMLUListElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(false);
+
+  // Turns each button off when the row is already at that end
+  const update = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    setCanPrev(track.scrollLeft > 1);
+    setCanNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 1);
+  }, []);
+
+  useEffect(() => {
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [update]);
+
+  const step = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    const card = track?.firstElementChild as HTMLElement | null;
+    if (!track || !card) return;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({
+      left: direction * (card.offsetWidth + gap),
+      behavior: still ? 'auto' : 'smooth',
+    });
+  };
+
+  if (articles.length === 0) return null;
+
   return (
-    <section className="container">
-      <div className="mx-auto max-w-2xl space-y-8">
-        <SectionTitle>Stories</SectionTitle>
-        <ul className="divide-y border-y">
-          {articles.map((article) => (
-            <li key={article.slug}>
-              <Link
-                href={`/articles/${article.slug}`}
-                className="group flex items-center gap-4 py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                <span
-                  data-thumbnail
-                  className="bg-muted outline-foreground/10 relative block h-14 w-20 shrink-0 overflow-hidden rounded-lg outline -outline-offset-1"
-                >
-                  {article.image && (
-                    <Image
-                      src={article.image}
-                      alt=""
-                      fill
-                      sizes="80px"
-                      className="object-cover"
-                    />
-                  )}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-2xl leading-snug">
-                    {article.title}
-                  </span>
-                  <span className="text-muted-foreground line-clamp-2 text-base leading-relaxed">
-                    {article.description}
-                  </span>
-                </span>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="text-muted-foreground group-hover:text-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <Link href="/articles" className="link-underline text-foreground">
-          Read all stories
-        </Link>
+    <section className="bigger-container space-y-8">
+      <div className="flex items-end justify-between gap-4">
+        <h2 className="md:text-section text-3xl">Stories</h2>
+        <div className="flex gap-2">
+          <Button
+            variant="muted"
+            size="icon"
+            className="rounded-full"
+            aria-label="Previous stories"
+            disabled={!canPrev}
+            onClick={() => step(-1)}
+          >
+            <ChevronLeft />
+          </Button>
+          <Button
+            variant="muted"
+            size="icon"
+            className="rounded-full"
+            aria-label="Next stories"
+            disabled={!canNext}
+            onClick={() => step(1)}
+          >
+            <ChevronRight />
+          </Button>
+        </div>
       </div>
+      <ul
+        ref={trackRef}
+        onScroll={update}
+        // Cards snap to the left edge; 3½ show on wide screens (2½ on tablets), so the next one peeks in
+        className="flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {articles.map((article) => (
+          <li
+            key={article.slug}
+            className="shrink-0 basis-[85%] snap-start sm:basis-[calc((100%-1.5rem)/2.5)] lg:basis-[calc((100%-2.25rem)/3.5)]"
+          >
+            <StoryCard article={article} />
+          </li>
+        ))}
+      </ul>
+      <Link href="/articles" className="link-underline text-foreground block w-fit">
+        Read all stories
+      </Link>
     </section>
   );
 }

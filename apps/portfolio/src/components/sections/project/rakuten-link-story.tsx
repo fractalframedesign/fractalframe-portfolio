@@ -474,10 +474,10 @@ export default function RakutenLinkStory() {
           data-preview="rakuten-link"
           className={cn(linkFonts, 'bigger-container space-y-10')}
         >
-          <div className="bg-background rounded-3xl p-6 md:p-10">
+          <div className="bg-background rounded-card p-6 md:p-10">
             <LinkMobileApp />
           </div>
-          <div className="bg-background rounded-3xl p-4 md:p-8">
+          <div className="bg-background rounded-card p-4 md:p-8">
             <LinkDesktopApp />
           </div>
         </div>

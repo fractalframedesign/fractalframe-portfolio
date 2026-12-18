@@ -1,10 +1,12 @@
 'use client';
 
-import { ArrowRight, Pin } from 'lucide-react';
+import { LayoutGrid, List } from 'lucide-react';
 import { motion } from 'motion/react';
-import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 
+import StoryCard from '@/components/story-card';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { ArticleFrontmatter } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -16,7 +18,13 @@ interface ArticlesListProps {
   headerTitle?: string;
   className?: string;
   containerSize?: 'standard' | 'wide';
+  /** Load the first row's pictures first (when the list opens the page) */
+  priority?: boolean;
+  /** Shows a Grid | List switch above the stories; the list view comes first */
+  showViewToggle?: boolean;
 }
+
+type View = 'grid' | 'list';
 
 const rowVariants = {
   hidden: {},
@@ -39,7 +47,11 @@ export function ArticlesList({
   headerTitle = 'Latest stories',
   className,
   containerSize = 'wide',
+  priority = false,
+  showViewToggle = false,
 }: ArticlesListProps) {
+  const [view, setView] = useState<View>(showViewToggle ? 'list' : 'grid');
+  const list = view === 'list';
 
   return (
     <section
@@ -51,16 +63,13 @@ export function ArticlesList({
     >
       {showHeader && (
         <motion.div
-          className={cn(
-            'flex items-center justify-between',
-            containerSize === 'wide' && 'md:container',
-          )}
+          className="flex items-end justify-between gap-4"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
         >
-          <h2 className="text-2xl leading-none">{headerTitle}</h2>
+          <h2 className="text-3xl md:text-section">{headerTitle}</h2>
           {showReadAllLink && (
             <Link href="/articles" className="link-underline text-base leading-none">
               Read all
@@ -69,61 +78,47 @@ export function ArticlesList({
         </motion.div>
       )}
 
+      {showViewToggle && (
+        <ToggleGroup
+          type="single"
+          variant="outline"
+          value={view}
+          // Clicking the chosen view again would clear it, so keep the current one
+          onValueChange={(next) => next && setView(next as View)}
+          aria-label="Show stories as"
+        >
+          <ToggleGroupItem value="list" aria-label="List" className="max-md:size-11">
+            <List className="size-4 max-md:size-5" />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="grid" aria-label="Grid" className="max-md:size-11">
+            <LayoutGrid className="size-4 max-md:size-5" />
+          </ToggleGroupItem>
+        </ToggleGroup>
+      )}
+
       <motion.ul
-        className="divide-border divide-y"
+        // A new key replays the fade-in when the view changes
+        key={view}
+        className={cn(
+          'grid gap-3',
+          // List: the page width split in half, two story rows side by side
+          list ? 'lg:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3',
+        )}
         variants={rowVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-60px' }}
       >
-        {articles.map((article) => (
-          <motion.li
-            key={article.slug}
-            variants={rowItemVariants}
-            className="relative"
-          >
-            <Link
-              href={`/articles/${article.slug}`}
-              className="group relative z-10 flex items-center justify-between gap-8 py-10 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-            >
-              <div className="flex-1 space-y-4">
-                <div className="space-y-2">
-                  <span className="text-muted-foreground block text-sm">
-                    {new Date(article.date).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })}
-                  </span>
-                  <div className="flex items-center gap-3">
-                    {showPinIcon && article.pinned && (
-                      <Pin className="text-foreground size-5 shrink-0" />
-                    )}
-                    <h3 className="text-xl leading-snug text-balance md:text-2xl">
-                      {article.title}
-                    </h3>
-                  </div>
-                </div>
-                <p className="text-muted-foreground line-clamp-3 text-base leading-relaxed">
-                  {article.description}
-                </p>
-              </div>
-              {article.image && (
-                <div className="bg-muted outline-foreground/10 relative hidden aspect-video w-72 shrink-0 overflow-hidden rounded-xl outline -outline-offset-1 md:block">
-                  <Image
-                    src={article.image}
-                    alt=""
-                    fill
-                    sizes="288px"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-                  />
-                </div>
-              )}
-              <ArrowRight
-                aria-hidden="true"
-                className="text-muted-foreground group-hover:text-foreground size-5 shrink-0 transition-transform group-hover:translate-x-0.5"
-              />
-            </Link>
+        {articles.map((article, index) => (
+          <motion.li key={article.slug} variants={rowItemVariants}>
+            <StoryCard
+              article={article}
+              variant={list ? 'row' : 'card'}
+              // Without a section heading the stories sit straight under the page's h1
+              headingLevel={showHeader ? 'h3' : 'h2'}
+              showPin={showPinIcon}
+              priority={priority && index < 3}
+            />
           </motion.li>
         ))}
       </motion.ul>

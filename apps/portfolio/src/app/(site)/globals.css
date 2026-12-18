@@ -10,7 +10,7 @@
 
 @theme inline {
   /* StyleGlide */
-  --display-weight: 500; /* UI Stacks headings: medium, tightly tracked */
+  --display-weight: 600; /* Headings: semibold, tightly tracked */
   --text-weight: 500;
   --font-display: var(--font-inter);
   --font-text: var(--font-inter);
@@ -44,6 +44,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
   --color-success-text: var(--success-text);
   --color-success-hover: var(--success-hover);
   --color-accent-foreground: var(--accent-foreground);
@@ -94,6 +95,15 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  /* One corner for every card and image tile on the site (rounded-card) */
+  --radius-card: 20px;
+  /* Type scale: page titles and section headings (body sizes use Tailwind's text-sm/base/lg/2xl) */
+  --text-title: 2.625rem;
+  --text-title--line-height: 1.1;
+  --text-section: 2.125rem;
+  --text-section--line-height: 1.2;
+  /* Kendi's motion curve: fast start, long soft settle, no overshoot (ease-out-quint) */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   --animate-caret-blink: caret-blink 1.25s ease-out infinite;
@@ -362,6 +372,9 @@
 
 body {
     @apply bg-background text-foreground font-text font-weight-text;
+    /* Inter loads with its optical size axis; keep every text at the standard
+       cut unless it asks for Display (the footer name) */
+    font-optical-sizing: none;
   }
   h1,
   h2,
@@ -402,12 +415,12 @@ body {
   }
   /* Panel edge and face. At rest: a plain 1px edge on a card face. */
   .what-i-do-edge {
-    border-radius: 20px;
+    border-radius: var(--radius-card);
     box-shadow: var(--panel-shadow);
     background: color-mix(in srgb, var(--muted-foreground) 18%, transparent);
   }
   .what-i-do-face {
-    border-radius: 19px;
+    border-radius: calc(var(--radius-card) - 1px);
     background: var(--card);
   }
   /* A light that follows the pointer (--x, --y), only while a mouse is over the
@@ -477,14 +490,15 @@ body {
   padding-inline: max(1rem, calc(50% - 21rem));
 }
 
+/* The wide page width: 1200px of content plus the side padding */
 @utility bigger-container {
   margin-inline: auto;
   padding-inline: 1rem;
   @media (width >= --theme(--breakpoint-sm)) {
     max-width: none;
   }
-  @media (width >= 952px) {
-    max-width: 952px;
+  @media (width >= 1232px) {
+    max-width: 1232px;
   }
 }
 

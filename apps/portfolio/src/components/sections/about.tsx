@@ -3,6 +3,7 @@
 import { animate, motion, useInView, useReducedMotion } from 'motion/react';
 import { useEffect, useRef } from 'react';
 
+import AboutPhotos from '@/components/sections/about-photos';
 import { DesignMotivation } from '@/components/sections/design-motivation';
 import { Principles } from '@/components/sections/principles';
 import { WhatIDo } from '@/components/sections/what-i-do';
@@ -76,6 +77,8 @@ const About = () => {
           </motion.p>
         </motion.div>
       </section>
+
+      <AboutPhotos />
 
       <section className="container pb-12 md:pb-15 lg:pb-19">
         <motion.ul

@@ -29,15 +29,15 @@ describe('Principles', () => {
     ]);
   });
 
-  it('uses the handwritten title on the home page', () => {
-    render(<Principles handwritten />);
+  it('uses the large section title on the home page', () => {
+    render(<Principles sectionTitle />);
 
-    expect(title().className).toContain('font-hand');
+    expect(title().className).toContain('md:text-section');
   });
 
-  it('keeps the plain title elsewhere', () => {
+  it('keeps the small title elsewhere', () => {
     render(<Principles />);
 
-    expect(title().className).not.toContain('font-hand');
+    expect(title().className).toContain('text-2xl');
   });
 });
