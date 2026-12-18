@@ -86,7 +86,7 @@ const NameRow = () => (
 
 const Intro = () => (
   <motion.div
-    className="text-muted-foreground mt-8 space-y-4 text-lg leading-relaxed"
+    className="text-muted-foreground mt-8 space-y-4 text-lg leading-relaxed text-pretty"
     variants={itemVariants}
   >
     <p>
