@@ -1,0 +1,10 @@
+/* Selection: UI Stacks' select tokens, the colour of whatever is current (the
+   active nav link). Fixed on purpose: a near-black pill with white text in
+   every mode, so the current page always reads the same way. */
+
+:root {
+  --select: oklch(0.21 0.006 286); /* #18181b */
+  --select-soft: oklch(0.21 0.006 286);
+  --select-text: oklch(0.985 0 0);
+  --select-line: oklch(0.21 0.006 286 / 20%);
+}

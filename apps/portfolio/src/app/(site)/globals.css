@@ -2,7 +2,7 @@
 @import 'tw-animate-css';
 @plugin '@tailwindcss/typography';
 @import '../../styles/drawing.css';
-@import './appearance.css';
+@import './selection.css';
 /* The playground experiments live in a package, so Tailwind is told to read their classes */
 @source '../../../../../packages/playground/src';
 
@@ -128,7 +128,7 @@
 
 :root {
   --radius: 0.375rem;
-  --background: oklch(0.994 0 0); /* #fdfdfd UI Stacks canvas */
+  --background: oklch(0.973 0.001 286); /* Studio: soft grey canvas */
   --foreground: oklch(0.21 0.006 286); /* #18181b */
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.21 0.006 286);
@@ -136,11 +136,11 @@
   --popover-foreground: oklch(0.21 0.006 286);
   --primary: oklch(0.21 0.006 286);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286); /* #f4f4f5 surface-muted */
+  --secondary: oklch(0.955 0.002 286); /* Studio: soft fill */
   --secondary-foreground: oklch(0.21 0.006 286);
-  --muted: oklch(0.967 0.001 286);
+  --muted: oklch(0.955 0.002 286);
   --muted-foreground: oklch(0.442 0.017 286); /* #52525b on-surface-muted */
-  --accent: oklch(0.967 0.001 286);
+  --accent: oklch(0.93 0.003 286);
   --accent-foreground: oklch(0.21 0.006 286);
   --destructive: oklch(0.577 0.245 27.33);
   --destructive-foreground: oklch(0.985 0 0);
@@ -148,7 +148,7 @@
   /* Green for text: 5.15:1 on white, 4.72:1 on muted surfaces */
   --success-text: oklch(0.52 0.166 142.5);
   --success-hover: oklch(0.507 0.145 142.5);
-  --border: oklch(0.92 0.004 286); /* #e4e4e7 */
+  --border: transparent; /* Studio: soft fills in place of lines */
   --input: oklch(0.871 0.006 286); /* #d4d4d8 border-strong */
   --ring: oklch(0.21 0.006 286);
   --logo: #131313;
@@ -163,7 +163,7 @@
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.968 0 0);
   --sidebar-accent-foreground: oklch(0.141 0 0);
-  --sidebar-border: oklch(0.918 0 0);
+  --sidebar-border: transparent;
   --sidebar-ring: oklch(0.705 0.015 286);
 
   /* Primary — blue */
@@ -204,26 +204,26 @@
 }
 
 .dark {
-  --background: oklch(0.141 0 0);
+  --background: oklch(0.205 0.004 286);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.141 0 0);
+  --card: oklch(0.27 0.005 286);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.141 0 0);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.985 0 0);
   --primary-foreground: oklch(0.21 0 0);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.24 0.004 286);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
+  --muted: oklch(0.24 0.004 286);
   --muted-foreground: oklch(0.705 0.015 286);
-  --accent: oklch(0.269 0 0);
+  --accent: oklch(0.32 0.006 286);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.577 0.245 27.33);
   --destructive-foreground: oklch(0.985 0 0);
   --success: oklch(0.723 0.191 142.5);
   --success-text: oklch(0.723 0.191 142.5);
   --success-hover: oklch(0.586 0.166 142.5);
-  --border: oklch(0.269 0 0);
+  --border: transparent;
   --input: oklch(0.269 0 0);
   --ring: oklch(0.87 0 0);
   --logo: #dedede;
@@ -238,7 +238,7 @@
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-border: transparent;
   --sidebar-ring: oklch(0.552 0.016 286);
 
   /* Primary — blue */
