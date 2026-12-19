@@ -53,7 +53,7 @@ export function ArticleHero({ title, date, description }: ArticleHeroProps) {
         </h1>
 
         {description && (
-          <p className="text-muted-foreground max-w-2xl text-lg leading-relaxed">
+          <p className="text-muted-foreground max-w-2xl text-base leading-relaxed">
             {description}
           </p>
         )}

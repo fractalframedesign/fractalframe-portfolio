@@ -6,7 +6,7 @@ const AboutHero = () => {
   return (
     <section className="hero-padding pb-12 md:pb-15 lg:pb-19">
       <div className="container">
-        <h1 className="text-3xl md:text-4xl">About me</h1>
+        <h1 className="text-4xl md:text-title">About me</h1>
       </div>
 
       <div className="bigger-container hero-padding">
@@ -24,7 +24,7 @@ const AboutHero = () => {
       <div className="container space-y-10">
         <h2 className="text-2xl">Story</h2>
 
-        <div className="text-muted-foreground space-y-8 text-lg">
+        <div className="text-muted-foreground space-y-8 text-base leading-relaxed">
           <p>
             I&apos;ve been writing code for several years now, working across
             both frontend and backend. My focus is on creating products that

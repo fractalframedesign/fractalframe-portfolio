@@ -25,10 +25,10 @@ export default function LockedProject({
           <Lock className="size-4" aria-hidden />
           Private case study
         </p>
-        <h1 className="text-3xl leading-[1.08] text-balance md:text-4xl lg:text-5xl">
+        <h1 className="text-4xl text-balance md:text-title">
           {project.name}
         </h1>
-        <p className="text-muted-foreground max-w-2xl text-xl leading-relaxed text-pretty">
+        <p className="text-muted-foreground max-w-2xl text-base leading-relaxed text-pretty">
           {project.description}
         </p>
 

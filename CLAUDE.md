@@ -36,7 +36,7 @@
 
 ## Typography
 
-- Fonts: Inter (`font-sans`) for all UI, headings and short copy. Inter is a deliberate choice: don't swap it for Geist or another font; Source Serif 4 (`font-serif`) only for long-form article body text
+- Fonts: Inter (`font-sans`) for everything: UI, headings, short copy and article body text. Inter is a deliberate choice: don't swap it for Geist or another font, and don't bring back a serif for articles (Source Serif was removed on purpose)
 - Handwritten section titles use Caveat (`font-hand`), only through `SectionTitle` (`src/components/section-title.tsx`). Don't use it for anything else
 - Monospace (`font-mono`, system stack) only for code and demo labels
 - already font medium set in globals.css don't need to set it again

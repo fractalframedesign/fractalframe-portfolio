@@ -49,7 +49,7 @@ export function Principles({ sectionTitle = false }: { sectionTitle?: boolean })
             Principles
           </motion.h2>
         )}
-        <p className="text-muted-foreground text-lg leading-relaxed text-balance">
+        <p className="text-muted-foreground text-base leading-relaxed text-balance">
           Five principles guide how I approach design engineering.
         </p>
       </div>
@@ -73,7 +73,7 @@ export function Principles({ sectionTitle = false }: { sectionTitle?: boolean })
             <h3 className="text-xl leading-snug md:text-2xl">
               {principle.title}
             </h3>
-            <p className="text-muted-foreground col-start-2 text-lg leading-relaxed">
+            <p className="text-muted-foreground col-start-2 text-base leading-relaxed">
               {principle.description}
             </p>
           </motion.li>

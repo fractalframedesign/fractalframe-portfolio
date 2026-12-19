@@ -18,7 +18,7 @@ export default async function ArticlesPage() {
       <section className="hero-padding pb-10!">
         <div className="bigger-container flex flex-col gap-5">
           <h1 className="md:text-title text-4xl">Stories & notes</h1>
-          <p className="text-muted-foreground max-w-xl text-lg leading-relaxed">
+          <p className="text-muted-foreground max-w-xl text-base leading-relaxed">
             Notes on product design, design systems, and clear thinking.
           </p>
         </div>
