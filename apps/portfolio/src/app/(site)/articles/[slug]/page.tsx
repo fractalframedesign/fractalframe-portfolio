@@ -253,7 +253,7 @@ export default async function ArticlePage({
           date={article.frontmatter.date}
           description={article.frontmatter.description}
         />
-        <div className="prose prose-lg prose-neutral dark:prose-invert prose-a:link-underline prose-a:no-underline prose-lead:text-muted-foreground prose-li:marker:text-muted-foreground prose-h2:text-2xl prose-h2:font-display prose-h2:font-weight-display prose-h2:mt-14 prose-h2:mb-0 prose-h2:text-wrap-balance prose-h3:text-xl prose-h3:font-display prose-p:text-muted-foreground prose-p:text-base prose-p:leading-relaxed prose-p:my-0 prose-p:text-wrap-pretty prose-li:text-muted-foreground prose-li:text-base prose-li:leading-relaxed prose-strong:font-bold prose-strong:text-foreground prose-blockquote:not-italic prose-blockquote:text-xl max-w-none space-y-5 [&>.not-prose]:my-12">
+        <div className="prose prose-lg prose-neutral dark:prose-invert prose-a:link-underline prose-a:no-underline prose-lead:text-muted-foreground prose-li:marker:text-muted-foreground prose-h2:text-2xl prose-h2:font-display prose-h2:font-weight-display prose-h2:mt-14 prose-h2:mb-0 prose-h2:text-balance prose-h3:text-xl prose-h3:font-display prose-p:text-muted-foreground prose-p:text-base prose-p:leading-relaxed prose-p:my-0 prose-p:text-pretty prose-li:text-pretty prose-li:text-muted-foreground prose-li:text-base prose-li:leading-relaxed prose-strong:font-bold prose-strong:text-foreground prose-blockquote:not-italic prose-blockquote:text-xl max-w-none space-y-5 [&>.not-prose]:my-12">
           {content}
         </div>
       </article>

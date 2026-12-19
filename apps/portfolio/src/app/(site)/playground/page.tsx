@@ -48,7 +48,7 @@ export default async function PlaygroundPage() {
   return (
     <section className="hero-padding">
       <div className="container flex flex-col gap-5">
-        <h1 className="text-4xl md:text-title">Playground</h1>
+        <h1 className="text-title">Playground</h1>
         <p className="text-muted-foreground text-base leading-relaxed">
           Small experiments I build to see how an idea feels before it goes
           anywhere near a product

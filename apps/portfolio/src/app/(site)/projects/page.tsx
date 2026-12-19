@@ -20,7 +20,7 @@ export default async function ProjectsPage() {
   return (
     <section className="hero-padding">
       <div className="container flex flex-col gap-5">
-        <h1 className="text-4xl md:text-title">Projects & experiments</h1>
+        <h1 className="text-title">Projects & experiments</h1>
         <p className="text-muted-foreground text-base leading-relaxed">
           A selection of tools, products, and experiments I&apos;ve built over
           the years

@@ -6,7 +6,7 @@ const AboutHero = () => {
   return (
     <section className="hero-padding pb-12 md:pb-15 lg:pb-19">
       <div className="container">
-        <h1 className="text-4xl md:text-title">About me</h1>
+        <h1 className="text-title">About me</h1>
       </div>
 
       <div className="bigger-container hero-padding">

@@ -65,7 +65,7 @@ const About = () => {
           initial="hidden"
           animate="visible"
         >
-          <motion.h1 className="text-4xl md:text-title" variants={riseVariants}>
+          <motion.h1 className="text-title" variants={riseVariants}>
             About
           </motion.h1>
           <motion.p

@@ -62,7 +62,7 @@ const ProjectCaseStudy = ({
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
-            <h1 className="text-center text-4xl text-balance md:text-title">
+            <h1 className="text-center text-title text-balance">
               {name}
             </h1>
           </header>

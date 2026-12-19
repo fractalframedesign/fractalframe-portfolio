@@ -48,12 +48,12 @@ export function ArticleHero({ title, date, description }: ArticleHeroProps) {
           <ArrowLeft className="size-4" />
           All stories
         </Link>
-        <h1 className="md:text-title text-4xl leading-[1.1] text-balance">
+        <h1 className="text-title text-balance">
           {title}
         </h1>
 
         {description && (
-          <p className="text-muted-foreground max-w-2xl text-base leading-relaxed">
+          <p className="text-muted-foreground max-w-2xl text-base leading-relaxed text-pretty">
             {description}
           </p>
         )}
