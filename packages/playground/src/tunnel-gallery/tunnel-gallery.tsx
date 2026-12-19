@@ -111,14 +111,14 @@ export default function TunnelGallery({
 
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center">
         {hovered ? (
-          <p aria-hidden="true" className="font-serif text-xl">
+          <p aria-hidden="true" className="text-xl">
             {hovered.title}
           </p>
         ) : (
           <button
             type="button"
             onClick={() => setSurprise((count) => count + 1)}
-            className="focus-visible:ring-ring pointer-events-auto cursor-pointer rounded-md px-2 font-serif text-xl outline-none focus-visible:ring-2"
+            className="focus-visible:ring-ring pointer-events-auto cursor-pointer rounded-md px-2 text-xl outline-none focus-visible:ring-2"
           >
             Click for surprise!
           </button>

@@ -80,8 +80,10 @@ export default function Writing({
       <ul
         ref={trackRef}
         onScroll={update}
-        // Cards snap to the left edge; 3½ show on wide screens (2½ on tablets), so the next one peeks in
-        className="flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        // Cards snap to the left edge; 3½ show on wide screens (2½ on tablets), so the next one peeks in.
+        // A scrolling row clips whatever sits outside it, so it gets inner room for the card shadows
+        // (py-8, px-4) and pulls its edges back out (-mt-8, mb-0, -mx-4) so the layout does not move
+        className="-mx-4 -mt-8 mb-0 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {articles.map((article) => (
           <li

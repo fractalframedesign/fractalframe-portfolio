@@ -49,7 +49,7 @@ export default function StoryCard({
     >
       <Card
         className={cn(
-          'h-full gap-0 overflow-hidden border-0 py-0 shadow-none',
+          'h-full gap-0 overflow-hidden border-0 py-0 group-hover:shadow-elevation-2',
           // Row: 10px inset, so the picture's 10px corners sit concentric with the card's 20px
           row && 'flex-row items-center gap-4 p-2.5 sm:gap-7',
         )}

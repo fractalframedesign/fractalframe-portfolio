@@ -20,7 +20,7 @@ const AboutCta = () => {
           <h2 className="max-w-xl text-2xl leading-snug text-balance">
             See how these principles play out in real products
           </h2>
-          <p className="text-muted-foreground max-w-xl text-lg leading-relaxed">
+          <p className="text-muted-foreground max-w-xl text-base leading-relaxed">
             Case studies, components, and experiments, each with the thinking
             behind it.
           </p>

@@ -14,6 +14,7 @@ import {
 import { LocalTime } from "@/components/local-time";
 import { Button } from "@/components/ui/button";
 import { PROFILE_LINKS } from "@/lib/constants";
+import { PLAYGROUND_VISIBLE } from "@/lib/playground";
 
 const containerVariants = {
   hidden: {},
@@ -86,7 +87,7 @@ const NameRow = () => (
 
 const Intro = () => (
   <motion.div
-    className="text-muted-foreground mt-8 space-y-4 text-lg leading-relaxed text-pretty"
+    className="text-muted-foreground mt-8 space-y-4 text-base leading-relaxed text-pretty"
     variants={itemVariants}
   >
     <p>
@@ -109,11 +110,16 @@ const Intro = () => (
       I share my learnings and experiences in{" "}
       <Link href="/articles" className="link-underline text-success-text">
         Stories
-      </Link>{" "}
-      and{" "}
-      <Link href="/playground" className="link-underline text-success-text">
-        experiments
       </Link>
+      {PLAYGROUND_VISIBLE && (
+        <>
+          {" "}
+          and{" "}
+          <Link href="/playground" className="link-underline text-success-text">
+            experiments
+          </Link>
+        </>
+      )}
       .
     </p>
   </motion.div>

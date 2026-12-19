@@ -6,6 +6,10 @@ import type { AudienceCard } from '@kiran/playground/audience-expand-cards';
  * because they belong to this site.
  */
 
+/** Hidden for now: off the menu, the home intro and the sitemap, and its page
+ *  shows "not found" on the live site (it still opens in local dev). Set to true to show it again. */
+export const PLAYGROUND_VISIBLE = false;
+
 // TODO(Kiran): replace these sample cards with your own words and links
 /** Cards in the Playground expand image cards */
 export const PLAYGROUND_AUDIENCES: AudienceCard[] = [

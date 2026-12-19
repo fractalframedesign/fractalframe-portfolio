@@ -62,7 +62,7 @@ const ProjectCaseStudy = ({
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
-            <h1 className="text-center text-3xl leading-[1.08] text-balance md:text-4xl lg:text-5xl">
+            <h1 className="text-center text-4xl text-balance md:text-title">
               {name}
             </h1>
           </header>
@@ -84,7 +84,7 @@ const ProjectCaseStudy = ({
             {caseStudy.sections.map((section) => (
               <div key={section.title} className="space-y-5">
                 <h2 className="text-2xl leading-none">{section.title}</h2>
-                <div className="space-y-6 text-lg leading-relaxed">
+                <div className="space-y-6 text-base leading-relaxed">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -99,7 +99,8 @@ const ProjectCaseStudy = ({
         <div className="container">
           <h2 className="mx-auto max-w-2xl text-2xl leading-none">Gallery</h2>
         </div>
-        <ul className="gallery-gutter flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
+        {/* Inner room (pt-5 pulled back by -mt-5, pb-4) so the scrolling row does not clip card shadows */}
+        <ul className="gallery-gutter -mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pt-5 pb-4">
           {caseStudy.gallery.map((image) => (
             <li key={image.src} className="w-5/6 shrink-0 snap-center md:w-2xl">
               <figure className="space-y-3">
@@ -126,7 +127,7 @@ const ProjectCaseStudy = ({
       <div className="container">
         <div className="mx-auto max-w-2xl space-y-5">
           <h2 className="text-2xl leading-none">Tools used</h2>
-          <ul className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-2 text-lg leading-relaxed">
+          <ul className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-2 text-base leading-relaxed">
             {tools.map((tool) => (
               <li key={tool.name}>{tool.name}</li>
             ))}
