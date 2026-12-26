@@ -3,6 +3,7 @@ import type { MetadataRoute } from 'next';
 import { getProductLevels } from '@/lib/access/cached-levels';
 import { resolveLevel } from '@/lib/access/levels';
 import { getAllArticles } from '@/lib/articles';
+import { PLAYGROUND_VISIBLE } from '@/lib/playground';
 import { getPublishedProjects } from '@/lib/projects';
 import { showcaseProjects } from '@/lib/showcase';
 import { getSiteUrl } from '@/lib/site';
@@ -21,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/about',
     '/articles',
     '/projects',
-    '/playground',
+    ...(PLAYGROUND_VISIBLE ? ['/playground'] : []),
     '/showcase',
   ];
 

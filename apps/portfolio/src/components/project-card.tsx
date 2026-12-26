@@ -39,7 +39,7 @@ export const ProjectCard = ({ project, icon: Icon, delay = 0 }: ProjectCardProps
         })}
         className="group block max-w-120 space-y-6"
       >
-        <Card className="xs:h-80 group flex h-62 items-center justify-center overflow-hidden p-0">
+        <Card className="xs:h-80 group-hover:shadow-elevation-2 flex h-62 items-center justify-center overflow-hidden p-0">
           <div className={cn('relative size-full', project.wrapperClassName)}>
             {project.imagePlaceholder ? (
               <ProjectImagePlaceholder
@@ -64,7 +64,7 @@ export const ProjectCard = ({ project, icon: Icon, delay = 0 }: ProjectCardProps
         </Card>
 
         <div className="space-y-3 px-3 md:px-6 lg:px-10">
-          <h3 className="flex items-center gap-3 text-xl leading-snug">
+          <h3 className="flex items-center gap-3 text-xl leading-snug md:text-2xl">
             {Icon && <Icon className="text-muted-foreground size-4" />}
             {project.name}
             {project.locked && (

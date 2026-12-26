@@ -48,7 +48,7 @@ export function DesignMotivation() {
         >
           Design to motivate
         </motion.h2>
-        <div className="text-muted-foreground space-y-6 text-lg leading-relaxed">
+        <div className="text-muted-foreground space-y-6 text-base leading-relaxed">
           <p>
             Motivation is the reason a person acts. Not the reason you hoped
             they would. The reason they actually had.
@@ -90,7 +90,7 @@ export function DesignMotivation() {
               {String(index + 1).padStart(2, '0')}
             </span>
             <h3 className="text-xl leading-snug md:text-2xl">{level.title}</h3>
-            <p className="text-muted-foreground col-start-2 text-lg leading-relaxed">
+            <p className="text-muted-foreground col-start-2 text-base leading-relaxed">
               {level.description}
             </p>
           </motion.li>

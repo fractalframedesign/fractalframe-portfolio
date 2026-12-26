@@ -28,7 +28,7 @@ const ProjectDetails = ({
       {/* Additional Description */}
       {additionalDescription && (
         <div className="hero-padding container">
-          <p className="max-w-2xl text-lg leading-relaxed">
+          <p className="max-w-2xl text-base leading-relaxed">
             {additionalDescription}
           </p>
         </div>
@@ -52,7 +52,7 @@ const ProjectDetails = ({
       {highlights.length > 0 && (
         <div className="container space-y-10">
           <h2 className="text-2xl leading-none">Highlights</h2>
-          <ul className="ms-7 max-w-2xl space-y-2 text-lg leading-relaxed">
+          <ul className="ms-7 max-w-2xl space-y-2 text-base leading-relaxed">
             {highlights.map((highlight, index) => (
               <li key={index} className="list-disc text-pretty">
                 {highlight}

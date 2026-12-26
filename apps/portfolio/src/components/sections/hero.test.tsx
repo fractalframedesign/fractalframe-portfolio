@@ -38,15 +38,14 @@ describe("Hero", () => {
     ).toBeTruthy();
   });
 
-  it("links to stories and experiments in the last paragraph", () => {
+  it("links to stories in the last paragraph, and not to the hidden playground", () => {
     renderHero();
 
     expect(
       screen.getByRole("link", { name: "Stories" }).getAttribute("href"),
     ).toBe("/articles");
-    expect(
-      screen.getByRole("link", { name: "experiments" }).getAttribute("href"),
-    ).toBe("/playground");
+    // Playground is hidden for now (PLAYGROUND_VISIBLE)
+    expect(screen.queryByRole("link", { name: "experiments" })).toBeNull();
   });
 
   it("links the principles to the About page section", () => {
@@ -62,7 +61,7 @@ describe("Hero", () => {
   it("shows the in-text links in the green accent", () => {
     renderHero();
 
-    for (const name of ["guiding principles", "Stories", "experiments"]) {
+    for (const name of ["guiding principles", "Stories"]) {
       expect(screen.getByRole("link", { name }).className).toContain(
         "text-success-text",
       );

@@ -104,7 +104,7 @@ const Prose = ({
 };
 
 const Body = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-muted-foreground text-lg leading-relaxed text-pretty">{children}</p>
+  <p className="text-muted-foreground text-base leading-relaxed text-pretty">{children}</p>
 );
 
 /** Finance Dashboard's page body: the brief, decisions with live cards, the demo, then the thinking */

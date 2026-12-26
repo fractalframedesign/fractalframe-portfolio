@@ -65,11 +65,11 @@ const About = () => {
           initial="hidden"
           animate="visible"
         >
-          <motion.h1 className="text-3xl md:text-4xl" variants={riseVariants}>
+          <motion.h1 className="text-4xl md:text-title" variants={riseVariants}>
             About
           </motion.h1>
           <motion.p
-            className="text-muted-foreground max-w-xl text-lg leading-relaxed"
+            className="text-muted-foreground max-w-xl text-base leading-relaxed"
             variants={riseVariants}
           >
             Eighteen years of design, frontend engineering, and product

@@ -12,6 +12,7 @@ import Link from 'next/link';
 
 import { KiranLogoIcon } from '@/components/icons';
 import { Button } from '@/components/ui/button';
+import { PLAYGROUND_VISIBLE } from '@/lib/playground';
 import { cn } from '@/lib/utils';
 
 const siteLinks: Array<{ href: string; label: string; icon: LucideIcon }> = [
@@ -19,7 +20,7 @@ const siteLinks: Array<{ href: string; label: string; icon: LucideIcon }> = [
   { href: '/projects', label: 'Projects', icon: GalleryVerticalEnd },
   { href: '/about', label: 'Profile', icon: UserRound },
   { href: '/articles', label: 'Stories', icon: PencilLine },
-  { href: '/playground', label: 'Playground', icon: Shapes },
+  ...(PLAYGROUND_VISIBLE ? [{ href: '/playground', label: 'Playground', icon: Shapes }] : []),
 ];
 
 type NavLinkProps = {
@@ -129,7 +130,7 @@ export function SiteHeader({
             className="text-logo size-8 shrink-0"
           />
           <span className="flex flex-col whitespace-nowrap">
-            <span className="text-base leading-tight font-bold">
+            <span className="text-base leading-tight font-semibold">
               Kiran Pingle
             </span>
             <span className="text-muted-foreground text-sm leading-tight">

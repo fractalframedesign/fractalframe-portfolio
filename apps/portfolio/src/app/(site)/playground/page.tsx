@@ -6,6 +6,7 @@ import StageSlider from '@kiran/playground/stage-slider';
 import TagPile from '@kiran/playground/tag-pile';
 import TunnelGallery from '@kiran/playground/tunnel-gallery';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
 import {
   PLAYGROUND_AUDIENCES,
@@ -14,16 +15,21 @@ import {
   PLAYGROUND_PROCESS,
   PLAYGROUND_TAGS,
   PLAYGROUND_TUNNEL_ITEMS,
+  PLAYGROUND_VISIBLE,
 } from '@/lib/playground';
 import { getProjectsBySlugs, isPublished } from '@/lib/projects';
 
 export const metadata: Metadata = {
+  robots: PLAYGROUND_VISIBLE ? undefined : { index: false },
   title: 'Playground',
   description:
     'Interface experiments by Kiran Pingle: small ideas built to see how they feel.',
 };
 
 export default async function PlaygroundPage() {
+  // Hidden for now: only local dev can open it (see PLAYGROUND_VISIBLE)
+  if (!PLAYGROUND_VISIBLE && process.env.NODE_ENV === 'production') notFound();
+
   // Hidden (draft) projects have no page, so they get no card either
   const projects = (await getProjectsBySlugs(PLAYGROUND_CAROUSEL_SLUGS)).filter(isPublished);
   const carouselItems = [
@@ -42,8 +48,8 @@ export default async function PlaygroundPage() {
   return (
     <section className="hero-padding">
       <div className="container flex flex-col gap-5">
-        <h1 className="text-3xl md:text-4xl">Playground</h1>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="text-4xl md:text-title">Playground</h1>
+        <p className="text-muted-foreground text-base leading-relaxed">
           Small experiments I build to see how an idea feels before it goes
           anywhere near a product
         </p>
@@ -77,7 +83,7 @@ export default async function PlaygroundPage() {
       </article>
 
       <article className="bigger-container section-padding space-y-5">
-        <div className="bg-card flex aspect-video items-center rounded-card border p-4 md:p-8">
+        <div className="bg-card flex aspect-video items-center rounded-card shadow-elevation-1 p-4 md:p-8">
           <DotWordmark word="KIRAN" />
         </div>
         <div className="space-y-2">
@@ -90,7 +96,7 @@ export default async function PlaygroundPage() {
       </article>
 
       <article className="bigger-container section-padding space-y-5">
-        <div className="bg-card overflow-hidden rounded-card border p-6 md:p-10">
+        <div className="bg-card overflow-hidden rounded-card shadow-elevation-1 p-6 md:p-10">
           <DepthCarousel
             label="Selected work, one card at a time"
             items={carouselItems}
@@ -117,7 +123,7 @@ export default async function PlaygroundPage() {
       </article>
 
       <article className="bigger-container section-padding space-y-5">
-        <div className="bg-card rounded-card border p-4 md:p-10">
+        <div className="bg-card rounded-card shadow-elevation-1 p-4 md:p-10">
           <FollowAccordion items={PLAYGROUND_PROCESS} />
         </div>
         <div className="space-y-2">

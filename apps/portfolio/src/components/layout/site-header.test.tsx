@@ -29,7 +29,7 @@ describe('SiteHeader', () => {
       'Projects',
       'Profile',
       'Stories',
-      'Playground',
+      // Playground is hidden for now (PLAYGROUND_VISIBLE)
     ]);
     expect(links[0].getAttribute('href')).toBe('/');
   });

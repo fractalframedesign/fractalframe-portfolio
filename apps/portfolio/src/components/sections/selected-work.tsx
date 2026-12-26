@@ -34,7 +34,7 @@ const SelectedWork = async () => {
                   target: '_blank',
                   rel: 'noopener noreferrer',
                 })}
-                className="group flex h-full overflow-hidden rounded-lg border border-border bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex h-full overflow-hidden rounded-card bg-card shadow-elevation-1 transition-shadow duration-200 hover:shadow-elevation-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 p-5 sm:p-8">
                   <h3 className="flex items-center gap-2 text-xl leading-snug md:text-2xl">

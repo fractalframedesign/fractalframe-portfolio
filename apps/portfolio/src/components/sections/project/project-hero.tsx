@@ -35,11 +35,11 @@ const ProjectHero = ({
   return (
     <section className="hero-padding">
       <div className="container space-y-6 md:space-y-8">
-        <h1 className="text-3xl leading-[1.08] text-balance md:text-4xl lg:text-5xl">
+        <h1 className="text-4xl text-balance md:text-title">
           {name}
         </h1>
 
-        <p className="text-muted-foreground max-w-2xl text-xl leading-relaxed">
+        <p className="text-muted-foreground max-w-2xl text-base leading-relaxed">
           {longDescription}
         </p>
 
